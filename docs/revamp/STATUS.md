@@ -4,8 +4,8 @@
 | Phase | State |
 |---|---|
 | 1 Foundation | Built, local checks pass |
-| 2 Database | Next |
-| 3 Backend and API | Not started |
+| 2 Database | Built, 42 local database tests pass |
+| 3 Backend and API | Next |
 | 4 Design system | Not started |
 | 5 Traveller screens | Not started |
 | 6 Operator and admin screens | Not started |
@@ -16,6 +16,9 @@
 - The app restarts from a clean foundation on `revamp`. The previous app stays on `main`.
 - Supabase stays. The schema is designed fresh.
 
+- Proposed edits and review notes live in a private table (`trip_private`).
+
 ## Still open
+- GitHub push is not authorised yet, so CI has not run.
 - Photos need licensed replacements before launch.
 - Real Cloudinary, email, CAPTCHA and Google sign-in are untested until launch setup.
