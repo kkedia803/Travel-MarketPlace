@@ -5,8 +5,8 @@
 |---|---|
 | 1 Foundation | Built, local checks pass |
 | 2 Database | Built, 42 local database tests pass |
-| 3 Backend and API | Next |
-| 4 Design system | Not started |
+| 3 Backend and API | Built, 14 API tests pass locally |
+| 4 Design system | Next |
 | 5 Traveller screens | Not started |
 | 6 Operator and admin screens | Not started |
 | 7 Hardening | Not started |

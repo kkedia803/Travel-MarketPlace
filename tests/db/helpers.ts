@@ -64,7 +64,7 @@ export async function newOperator(admin: Actor, { verified = true } = {}) {
 
 export async function newTrip(operator: Actor & { operatorId: string }) {
   const destination = ok(await operator.db.from("destinations").select("id").eq("slug", "manali").single())
-  // No RETURNING here: the select policy checks ownership through the operator row.
+  // Operators create drafts directly; row level security checks ownership.
   const slug = `trip-${randomUUID().slice(0, 8)}`
   const trip = ok(await operator.db.from("trips").insert({
     operator_id: operator.operatorId, destination_id: destination!.id, slug, title: "Manali Weekender",

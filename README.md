@@ -20,6 +20,7 @@ npm run check      # lint, types, unit tests, build
 npm run test:e2e   # browser tests (run `npm run build` first)
 npm run db:start   # local Supabase, needs Docker
 npm run test:db    # access rules and booking rules
+npm run test:api   # the API, against a server built on the local stack
 ```
 
 ## Database
