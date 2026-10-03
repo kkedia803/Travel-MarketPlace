@@ -1,0 +1,13 @@
+/* Additions the design system needs once its parts are interactive. */
+body { display: flex; min-height: 100vh; flex-direction: column; }
+main { flex: 1; }
+.ti-btn { display: inline-flex; align-items: center; justify-content: center; }
+select.ti-native, .ti-fd select, .ti-fd input { appearance: none; background: transparent; border: 0; width: 100%; font: inherit; font-weight: 700; color: var(--ink); padding: 0; min-height: 22px; }
+.ti-fd label, .ti-fd small { display: block; }
+.ti-check input:focus-visible + .ti-box { outline: 3px solid var(--blue); outline-offset: 2px; }
+.ti-skip { position: absolute; left: -999px; }
+.ti-skip:focus { left: 12px; top: 12px; z-index: 50; background: var(--surface); padding: 10px 14px; border: 2px solid var(--ink); border-radius: var(--radius-md); }
+.ti-bnav-fixed { display: none; }
+@media (max-width: 720px) {
+  .ti-bnav-fixed { display: block; position: sticky; bottom: 0; z-index: 20; }
+}
