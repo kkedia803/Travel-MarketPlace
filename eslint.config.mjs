@@ -5,5 +5,6 @@ import nextTypescript from "eslint-config-next/typescript"
 export default defineConfig([
   ...nextVitals,
   ...nextTypescript,
+  { rules: { "@typescript-eslint/no-unused-vars": ["warn", { varsIgnorePattern: "^_" }] } },
   globalIgnores([".next/**", "next-env.d.ts", "playwright-report/**", "test-results/**"]),
 ])

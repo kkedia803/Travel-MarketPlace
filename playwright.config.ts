@@ -12,6 +12,7 @@ export default defineConfig({
   ],
   webServer: {
     command: "npm run start -- --port 3100",
+    env: { DESIGN_PREVIEW: "1" },
     url: "http://127.0.0.1:3100/api/health",
     reuseExistingServer: !process.env.CI,
   },
