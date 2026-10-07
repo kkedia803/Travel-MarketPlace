@@ -11,7 +11,7 @@ describe("booking", () => {
   it("computes the price on the server and keeps it after a price change", async () => {
     const { departureId, operator } = await liveTrip(admin, { price: 4999, discount: 20 })
     const traveller = await newUser()
-    const id = ok(await traveller.db.rpc("create_booking", bookingArgs(departureId, 2))) as string
+    const id = ok(await traveller.db.rpc("create_booking", bookingArgs(departureId, 2, { total: 3999, date: daysFromNow(30) }))) as string
     ok(await operator.db.from("departures").update({ price: 9000 }).eq("id", departureId))
     expect(ok(await traveller.db.from("bookings").select("total, unit_price, status").eq("id", id).single()))
       .toEqual({ total: 7998, unit_price: 4999, status: "requested" })
@@ -108,7 +108,8 @@ describe("booking", () => {
     ok(await operator.db.rpc("propose_revision", { p_trip: tripId, p_changes: { title: "Manali Snow Weekender" } }))
     const title = async () => ok(await anon().from("trips").select("title").eq("id", tripId).single())!.title
     expect(await title()).toBe("Manali Weekender")
-    ok(await admin.db.rpc("review_revision", { p_trip: tripId, p_approve: true }))
+    const revision = ok(await admin.db.from("trip_private").select("revision_id").eq("trip_id", tripId).single())!.revision_id
+    ok(await admin.db.rpc("review_revision", { p_trip: tripId, p_revision: revision, p_approve: true }))
     expect(await title()).toBe("Manali Snow Weekender")
     expect((await operator.db.rpc("propose_revision", { p_trip: tripId, p_changes: { status: "approved" } })).error?.message)
       .toBe("unknown_field")

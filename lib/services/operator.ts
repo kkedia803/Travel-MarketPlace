@@ -14,16 +14,15 @@ import {
 
 const suffix = () => randomBytes(3).toString("hex")
 
-export async function myOperator(db: Db, userId: string) {
-  return unwrap(
-    await db.from("operators").select("id, slug, name, about, logo_url, support_phone, support_email, status, status_reason").eq("owner_id", userId).maybeSingle() as never,
-  ) as { id: string; slug: string; name: string; status: string } | null
+export async function myOperator(db: Db) {
+  const rows = unwrap(await db.rpc("my_operator"))
+  return rows[0] ?? null
 }
 
-export async function requireOperator(db: Db, userId: string) {
-  const { data } = await db.from("operators").select("id, slug, name, status").eq("owner_id", userId).maybeSingle()
-  if (!data) throw new AppError(403, "forbidden", "Apply as an operator first.")
-  return data
+export async function requireOperator(db: Db) {
+  const operator = await myOperator(db)
+  if (!operator) throw new AppError(403, "forbidden", "Apply as an operator first.")
+  return operator
 }
 
 export async function applyAsOperator(db: Db, input: z.infer<typeof operatorSchema>) {
@@ -167,8 +166,8 @@ export async function respondToBooking(db: Db, id: string, accept: boolean, reas
   return { id, status }
 }
 
-export async function signUpload(db: Db, userId: string, input: z.infer<typeof uploadSchema>) {
-  const operator = await requireOperator(db, userId)
+export async function signUpload(db: Db, input: z.infer<typeof uploadSchema>) {
+  const operator = await requireOperator(db)
   const config = serverEnv.cloudinary()
   if (!config) throw new AppError(503, "uploads_off", "Uploads are not set up yet.")
   const parameters = uploadParameters(input.purpose, operator.id)

@@ -3,6 +3,11 @@
 -- applying the migrations in supabase/migrations/.
 -- Login accounts in auth.users are not deleted.
 begin;
+do $$ begin
+  if to_regclass('public.operators') is not null then
+    raise exception 'The new schema is already installed. Running this now would delete it.';
+  end if;
+end $$;
 drop view if exists public.packages_with_avg_rating_monthly_booking;
 drop table if exists public.reviews, public.bookings, public.package_features,
   public.packages, public.contact_submissions, public.profiles cascade;

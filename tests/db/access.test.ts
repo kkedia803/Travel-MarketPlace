@@ -1,5 +1,5 @@
 import { beforeAll, describe, expect, it } from "vitest"
-import { anon, bookingArgs, liveTrip, newAdmin, newOperator, newTrip, newUser, ok, service, type Actor } from "./helpers"
+import { anon, bookingArgs, completeTrip, liveTrip, newAdmin, newOperator, newTrip, newUser, ok, service, type Actor } from "./helpers"
 
 let admin: Actor, traveller: Actor, other: Actor
 let live: Awaited<ReturnType<typeof liveTrip>>
@@ -31,13 +31,13 @@ describe("signed out visitor", () => {
 
   it.each(["profiles", "bookings", "booking_travellers", "booking_events", "contact_messages",
     "audit_log", "trip_private", "wishlists", "rate_limits"])("cannot read %s", async (table) => {
-    expect(await rows(anon().from(table).select("*"))).toEqual([])
+    // A permission error, not merely an empty result, which an empty table would also give.
+    expect((await anon().from(table).select("*")).error?.message).toMatch(/permission denied/)
   })
 
   it.each(["profiles", "operators", "trips", "departures", "bookings", "reviews", "contact_messages"])(
     "cannot delete from %s", async (table) => {
-      const column = table === "profiles" || table === "trips" || table === "operators" ? "id" : "id"
-      const { error } = await anon().from(table).delete().not(column, "is", null)
+      const { error } = await anon().from(table).delete().not("id", "is", null)
       expect(error?.message).toMatch(/permission denied/)
     })
 
@@ -53,7 +53,7 @@ describe("signed out visitor", () => {
       ["run_booking_jobs", {}],
       ["check_rate_limit", { p_key: "x", p_limit: 1, p_window_seconds: 60 }],
     ] as const) {
-      expect((await anon().rpc(fn, args)).error, fn).not.toBeNull()
+      expect((await anon().rpc(fn, args)).error?.message, fn).toMatch(/permission denied/)
     }
   })
 })
@@ -123,6 +123,14 @@ describe("operator", () => {
 
   it("sees the travellers on their own trip", async () => {
     expect(await rows(live.operator.db.from("booking_travellers").select("full_name"))).toEqual([{ full_name: "Traveller 1" }])
+  })
+
+  it("cannot have a trip approved before being verified", async () => {
+    const pending = await newOperator(admin, { verified: false })
+    const trip = await newTrip(pending)
+    await completeTrip(pending, trip)
+    ok(await pending.db.rpc("submit_trip", { p_trip: trip }))
+    expect((await admin.db.rpc("review_trip", { p_trip: trip, p_approve: true })).error?.message).toBe("operator_not_verified")
   })
 
   it("is hidden from the public until verified", async () => {

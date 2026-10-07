@@ -333,14 +333,14 @@ isOneToOne: false
                   ]
                 },"trip_private": {
                   Row: {
-                    "pending_revision": Json | null,"review_note": string | null,"trip_id": string
+                    "pending_revision": Json | null,"review_note": string | null,"revision_id": string | null,"trip_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "pending_revision"?: Json | null,"review_note"?: string | null,"trip_id": string
+                    "pending_revision"?: Json | null,"review_note"?: string | null,"revision_id"?: string | null,"trip_id": string
                   }
                   Update: {
-                    "pending_revision"?: Json | null,"review_note"?: string | null,"trip_id"?: string
+                    "pending_revision"?: Json | null,"review_note"?: string | null,"revision_id"?: string | null,"trip_id"?: string
                   }
                   Relationships: [
                     {
@@ -431,7 +431,10 @@ isOneToOne: false
 { Args: { "p_key": string,"p_limit": number,"p_window_seconds": number }; Returns: boolean
                            },
 "create_booking":
-{ Args: { "p_departure": string,"p_key": string,"p_phone": string,"p_room": string,"p_seats": number,"p_travellers": Json }; Returns: string
+{ Args: { "p_departure": string,"p_expected_date": string,"p_expected_total": number,"p_key": string,"p_phone": string,"p_room": string,"p_seats": number,"p_travellers": Json }; Returns: string
+                           },
+"decline_open_requests":
+{ Args: { "p_reason": string,"p_trip": string }; Returns: undefined
                            },
 "has_booking_on":
 { Args: { "p_trip": string }; Returns: boolean
@@ -442,12 +445,58 @@ isOneToOne: false
 "log_action":
 { Args: { "p_action": string,"p_detail"?: Json,"p_entity": string,"p_id": string }; Returns: undefined
                            },
+"my_operator":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "about": string | null,
+"created_at": string,
+"id": string,
+"logo_url": string | null,
+"name": string,
+"owner_id": string,
+"slug": string,
+"status": Database["public"]['Enums']["verification_status"],
+"status_reason": string | null,
+"support_email": string,
+"support_phone": string,
+"terms_accepted_at": string,
+"terms_version": string,
+"updated_at": string
+            }[]
+                          SetofOptions: {
+        from: "*"
+        to: "operators"
+        isOneToOne: false
+        isSetofReturn: true
+      } },
 "my_operator_id":
 { Args: Record<PropertyKey, never>; Returns: string
                            },
 "owns_trip":
 { Args: { "p_trip": string }; Returns: boolean
                            },
+"pending_operators":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "about": string | null,
+"created_at": string,
+"id": string,
+"logo_url": string | null,
+"name": string,
+"owner_id": string,
+"slug": string,
+"status": Database["public"]['Enums']["verification_status"],
+"status_reason": string | null,
+"support_email": string,
+"support_phone": string,
+"terms_accepted_at": string,
+"terms_version": string,
+"updated_at": string
+            }[]
+                          SetofOptions: {
+        from: "*"
+        to: "operators"
+        isOneToOne: false
+        isSetofReturn: true
+      } },
 "propose_revision":
 { Args: { "p_changes": Json,"p_trip": string }; Returns: undefined
                            },
@@ -458,7 +507,7 @@ isOneToOne: false
 { Args: { "p_accept": boolean,"p_booking": string,"p_reason"?: string }; Returns: Database["public"]['Enums']["booking_status"]
                            },
 "review_revision":
-{ Args: { "p_approve": boolean,"p_note"?: string,"p_trip": string }; Returns: undefined
+{ Args: { "p_approve": boolean,"p_note"?: string,"p_revision": string,"p_trip": string }; Returns: undefined
                            },
 "review_trip":
 { Args: { "p_approve": boolean,"p_note"?: string,"p_trip": string }; Returns: undefined
@@ -479,6 +528,9 @@ isOneToOne: false
 "set_operator_status":
 { Args: { "p_operator": string,"p_reason"?: string,"p_status": Database["public"]['Enums']["verification_status"] }; Returns: undefined
                            },
+"set_review_hidden":
+{ Args: { "p_hidden": boolean,"p_review": string }; Returns: undefined
+                           },
 "set_trip_note":
 { Args: { "p_note": string,"p_trip": string }; Returns: undefined
                            },
@@ -493,6 +545,9 @@ isOneToOne: false
                            },
 "trip_is_public":
 { Args: { "p_trip": string }; Returns: boolean
+                           },
+"unsuspend_trip":
+{ Args: { "p_trip": string }; Returns: undefined
                            }
           }
           Enums: {

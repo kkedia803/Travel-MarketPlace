@@ -43,6 +43,8 @@ export async function requestSeats(db: Db, input: z.infer<typeof bookingSchema>)
       p_room: input.roomId ?? (null as unknown as string),
       p_phone: input.phone,
       p_key: input.requestKey,
+      p_expected_total: input.expectedTotal,
+      p_expected_date: input.expectedDate,
       p_travellers: input.travellers.map((t) => ({
         full_name: t.fullName, age: t.age, emergency_name: t.emergencyName,
         emergency_phone: t.emergencyPhone, consent: t.consent,

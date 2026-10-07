@@ -37,7 +37,7 @@ const tripInput = () => ({
 })
 
 const request = (seats = 1) => ({
-  departureId, phone: "9876543210", requestKey: randomUUID(),
+  departureId, phone: "9876543210", requestKey: randomUUID(), expectedTotal: 5400 * seats, expectedDate: daysFromNow(40),
   travellers: Array.from({ length: seats }, () => ({
     fullName: "Asha Rao", age: 24, emergencyName: "Meera Rao", emergencyPhone: "9876500000", consent: true,
   })),
@@ -134,7 +134,7 @@ describe("booking", () => {
 
   it("shows the booking to the two parties only", async () => {
     const mine = await call("GET", `/bookings/${bookingId}`, traveller)
-    expect(mine.data).toMatchObject({ status: "requested", total: 10800 / 2, seats: 1 })
+    expect(mine.data).toMatchObject({ status: "requested", total: 5400, seats: 1 })
     expect((await call("GET", `/bookings/${bookingId}`, stranger)).status).toBe(404)
     expect((await call("POST", `/bookings/${bookingId}/cancel`, stranger, {})).status).toBe(403)
     const theirs = await call("GET", "/operator/bookings", operator)

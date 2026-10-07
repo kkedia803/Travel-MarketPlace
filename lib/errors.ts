@@ -31,6 +31,9 @@ const DATABASE_ERRORS: Record<string, [number, string]> = {
   operator_not_verified: [409, "Verify the operator before approving their trip."],
   not_pending: [409, "There is nothing waiting for review."],
   unknown_field: [422, "Those fields cannot be changed this way."],
+  price_changed: [409, "The price or date changed while you were booking. Check it and try again."],
+  revision_changed: [409, "The operator changed this proposal. Read it again before deciding."],
+  name_locked: [409, "A verified operator name can only be changed by TracoIt."],
 }
 
 const SQL_STATES: Record<string, [number, string, string]> = {

@@ -4,7 +4,7 @@
 | Phase | State |
 |---|---|
 | 1 Foundation | Built, local checks pass |
-| 2 Database | Built, 42 local database tests pass |
+| 2 Database | Built and independently reviewed; findings fixed |
 | 3 Backend and API | Built, 14 API tests pass locally |
 | 4 Design system | Built, accessibility scan passes |
 | 5 Traveller screens | Not started |

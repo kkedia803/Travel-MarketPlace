@@ -95,8 +95,9 @@ export async function liveTrip(admin: Actor, options?: Parameters<typeof complet
   return { operator, tripId, departureId }
 }
 
-export function bookingArgs(departureId: string, seats = 1) {
+export function bookingArgs(departureId: string, seats = 1, expected = { total: 5000, date: daysFromNow(30) }) {
   return {
+    p_expected_total: expected.total * seats, p_expected_date: expected.date,
     p_departure: departureId, p_seats: seats, p_room: null, p_phone: "9876543210", p_key: randomUUID(),
     p_travellers: Array.from({ length: seats }, (_, i) => ({
       full_name: `Traveller ${i + 1}`, age: 25, emergency_name: "Parent", emergency_phone: "9876500000", consent: true,

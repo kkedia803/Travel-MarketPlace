@@ -10,10 +10,12 @@ export async function proxy(request: NextRequest) {
   const supabase = createServerClient(url, key, {
     cookies: {
       getAll: () => request.cookies.getAll(),
-      setAll: (toSet) => {
+      setAll: (toSet, headers) => {
         for (const { name, value } of toSet) request.cookies.set(name, value)
         response = NextResponse.next({ request })
         for (const { name, value, options } of toSet) response.cookies.set(name, value, options)
+        // A response that carries a session must never be cached and served to someone else.
+        for (const [name, value] of Object.entries(headers)) response.headers.set(name, value)
       },
     },
   })

@@ -41,6 +41,9 @@ export const bookingSchema = z.strictObject({
   roomId: uuid.nullish(),
   phone,
   requestKey: uuid,
+  /** What the traveller was shown, so a change in between is caught. */
+  expectedTotal: z.number().int().min(1),
+  expectedDate: z.string().refine(isPlainDate, "Use a real date as YYYY-MM-DD"),
   travellers: z
     .array(
       z.strictObject({
@@ -120,6 +123,8 @@ export const departureUpdateSchema = z
   .partial()
 
 export const tripReviewSchema = z.strictObject({ approve: z.boolean(), note: text(1, 500).optional() })
+export const revisionReviewSchema = tripReviewSchema.extend({ revisionId: uuid })
+export const reviewVisibilitySchema = z.strictObject({ hidden: z.boolean() })
 export const operatorStatusSchema = z.strictObject({
   status: z.enum(["verified", "rejected", "suspended"]),
   reason: text(1, 500).optional(),
