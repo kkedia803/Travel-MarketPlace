@@ -11,3 +11,10 @@ select.ti-native, .ti-fd select, .ti-fd input { appearance: none; background: tr
 @media (max-width: 720px) {
   .ti-bnav-fixed { display: block; position: sticky; bottom: 0; z-index: 20; }
 }
+/* Section headings on content pages. */
+.ti-wrap section > h2, .ti-wrap section > div > h2, .ti-panel > h2, .ti-psum-s > h2 {
+  font-family: var(--font-display); font-size: 22px; line-height: 28px; font-weight: 800; margin-bottom: 12px;
+}
+.ti-shead h2 { margin-bottom: 0; }
+article.ti-wrap > h2 { font-family: var(--font-display); font-size: 20px; line-height: 26px; font-weight: 800; margin-top: 8px; }
+article.ti-wrap > h1 { font-size: 32px; line-height: 38px; }

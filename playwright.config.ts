@@ -1,9 +1,12 @@
 import { defineConfig, devices } from "@playwright/test"
+import { appEnv } from "./tests/e2e/stack"
 
 export default defineConfig({
   testDir: "tests/e2e",
+  globalSetup: "./tests/e2e/seed.ts",
   forbidOnly: Boolean(process.env.CI),
   retries: 0,
+  workers: 2,
   use: { baseURL: "http://127.0.0.1:3100", trace: "off" },
   projects: [
     { name: "desktop-india", use: { ...devices["Desktop Chrome"], timezoneId: "Asia/Kolkata" } },
@@ -11,9 +14,10 @@ export default defineConfig({
     { name: "desktop-utc", use: { ...devices["Desktop Chrome"], timezoneId: "UTC" } },
   ],
   webServer: {
-    command: "npm run start -- --port 3100",
-    env: { DESIGN_PREVIEW: "1" },
+    command: "npm run build && npm run start -- --port 3100",
+    env: appEnv,
     url: "http://127.0.0.1:3100/api/health",
-    reuseExistingServer: !process.env.CI,
+    timeout: 240_000,
+    reuseExistingServer: false,
   },
 })

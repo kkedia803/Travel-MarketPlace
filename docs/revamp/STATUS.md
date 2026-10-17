@@ -7,7 +7,7 @@
 | 2 Database | Built and independently reviewed; findings fixed |
 | 3 Backend and API | Built, 14 API tests pass locally |
 | 4 Design system | Built, accessibility scan passes |
-| 5 Traveller screens | Not started |
+| 5 Traveller screens | Built, browser tests pass on phone and desktop |
 | 6 Operator and admin screens | Not started |
 | 7 Hardening | Not started |
 
