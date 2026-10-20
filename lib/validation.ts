@@ -135,3 +135,7 @@ export const uploadSchema = z.strictObject({ purpose: z.enum(["trip-photo", "ope
 export function slugify(value: string) {
   return value.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60)
 }
+
+export const operatorUpdateSchema = z
+  .strictObject({ about: text(0, 2000), phone, email: z.email().max(254), logoUrl: z.string().max(500).nullable() })
+  .partial()

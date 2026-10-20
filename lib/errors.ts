@@ -56,5 +56,6 @@ export function fromDatabase(error: { message: string; code?: string }): Error {
 
 export function unwrap<T>(result: { data: T; error: { message: string; code?: string } | null }): NonNullable<T> {
   if (result.error) throw fromDatabase(result.error)
+  // Writes without a returned representation have no data.
   return result.data as NonNullable<T>
 }

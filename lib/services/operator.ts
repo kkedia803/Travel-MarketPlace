@@ -8,7 +8,7 @@ import { notifyBooking } from "@/lib/services/notify"
 import { signParameters, uploadParameters } from "@/lib/uploads"
 import {
   TERMS_VERSION, isAllowedImageUrl, slugify,
-  type departureCreateSchema, type departureUpdateSchema, type operatorSchema, type revisionSchema,
+  type departureCreateSchema, type departureUpdateSchema, type operatorSchema, type operatorUpdateSchema, type revisionSchema,
   type tripCreateSchema, type tripUpdateSchema, type uploadSchema,
 } from "@/lib/validation"
 
@@ -33,6 +33,18 @@ export async function applyAsOperator(db: Db, input: z.infer<typeof operatorSche
     }),
   )
   return { id }
+}
+
+export async function updateOperator(db: Db, input: z.infer<typeof operatorUpdateSchema>) {
+  const operator = await requireOperator(db)
+  if (input.logoUrl) checkImages([{ url: input.logoUrl }])
+  const fields = Object.fromEntries(
+    Object.entries({ about: input.about, support_phone: input.phone, support_email: input.email, logo_url: input.logoUrl })
+      .filter(([, value]) => value !== undefined),
+  )
+  // No RETURNING: the private columns of the row are not selectable by the API role.
+  if (Object.keys(fields).length) unwrap(await db.from("operators").update(fields as never).eq("id", operator.id))
+  return { id: operator.id }
 }
 
 export async function myTrips(db: Db, operatorId: string) {
