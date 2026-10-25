@@ -18,3 +18,7 @@ select.ti-native, .ti-fd select, .ti-fd input { appearance: none; background: tr
 .ti-shead h2 { margin-bottom: 0; }
 article.ti-wrap > h2 { font-family: var(--font-display); font-size: 20px; line-height: 26px; font-weight: 800; margin-top: 8px; }
 article.ti-wrap > h1 { font-size: 32px; line-height: 38px; }
+/* Grid pages must not be widened by a long table or word inside them. */
+.ti-wrap { grid-template-columns: minmax(0, 1fr); }
+.ti-wrap > * { min-width: 0; }
+.ti-tiles { grid-template-columns: none; }

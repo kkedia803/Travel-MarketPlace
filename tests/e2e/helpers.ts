@@ -7,7 +7,9 @@ export async function expectAccessible(page: Page) {
   const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze()
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical")
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([])
-  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), "sideways scroll").toBeLessThanOrEqual(0)
+  // Compare with the device width: a phone's layout viewport silently grows to fit content that is too wide.
+  expect(await page.evaluate(() => document.documentElement.scrollWidth), "sideways scroll")
+    .toBeLessThanOrEqual(page.viewportSize()!.width)
 }
 
 export async function account(name: string) {

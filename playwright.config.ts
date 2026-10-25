@@ -7,7 +7,8 @@ export default defineConfig({
   forbidOnly: Boolean(process.env.CI),
   retries: 0,
   workers: 2,
-  use: { baseURL: "http://127.0.0.1:3100", trace: "off" },
+  // Reduced motion, so that checks never sample a colour halfway through a transition.
+  use: { baseURL: "http://127.0.0.1:3100", trace: "off", contextOptions: { reducedMotion: "reduce" } },
   projects: [
     { name: "desktop-india", use: { ...devices["Desktop Chrome"], timezoneId: "Asia/Kolkata" } },
     { name: "phone-india", use: { ...devices["Pixel 7"], timezoneId: "Asia/Kolkata" } },
