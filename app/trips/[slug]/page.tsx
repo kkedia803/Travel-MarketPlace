@@ -48,7 +48,7 @@ export default async function TripPage({ params }: Props) {
       <div style={{ display: "grid", gap: 8, gridTemplateColumns: others.length ? "repeat(auto-fit, minmax(280px, 1fr))" : "1fr" }}>
         {main && (
           <div style={{ position: "relative", height: 380, borderRadius: "var(--radius-xl)", overflow: "hidden" }}>
-            <Image src={main.url} alt={main.alt || trip.title} fill priority sizes="(max-width: 720px) 100vw, 66vw" style={{ objectFit: "cover" }} />
+            <Image src={main.url} alt={main.alt || trip.title} fill loading="eager" fetchPriority="high" quality={60} sizes="(max-width: 720px) 90vw, 66vw" style={{ objectFit: "cover" }} />
             <SaveButton tripId={trip.id} initiallySaved={saved} signedIn={Boolean(account)} />
           </div>
         )}
@@ -56,7 +56,7 @@ export default async function TripPage({ params }: Props) {
           <div style={{ display: "grid", gap: 8, gridTemplateColumns: "1fr 1fr" }}>
             {others.slice(0, 4).map((image) => (
               <div key={image.url} style={{ position: "relative", minHeight: 186, borderRadius: "var(--radius-lg)", overflow: "hidden" }}>
-                <Image src={image.url} alt={image.alt || ""} fill sizes="(max-width: 720px) 50vw, 17vw" style={{ objectFit: "cover" }} />
+                <Image src={image.url} alt={image.alt || ""} fill fetchPriority="low" quality={60} sizes="(max-width: 720px) 40vw, 17vw" style={{ objectFit: "cover" }} />
               </div>
             ))}
           </div>

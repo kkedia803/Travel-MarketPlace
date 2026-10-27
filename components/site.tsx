@@ -1,3 +1,4 @@
+import Image from "next/image"
 import Link from "next/link"
 import type { ReactNode } from "react"
 import { Icon, type IconName } from "@/components/icon"
@@ -101,8 +102,7 @@ export function Footer() {
 export function PageBand({ title, sub }: { title: string; sub?: string }) {
   return (
     <div className="ti-band">
-      {/* eslint-disable-next-line @next/next/no-img-element -- decorative cut-out, positioned by the design system */}
-      <img src="/placeholder/range.webp" alt="" />
+      <Image src="/placeholder/range.webp" alt="" width={1440} height={640} sizes="100vw" quality={60} preload />
       <div className="ti-wrap">
         <h1>{title}</h1>
         {sub && <p>{sub}</p>}
