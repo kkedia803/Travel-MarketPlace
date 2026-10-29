@@ -35,6 +35,7 @@ export default async function BookingPage({ params }: { params: Promise<{ id: st
     <div className="ti-wrap" style={{ paddingTop: 24, paddingBottom: 48, display: "grid", gap: 20, maxWidth: 900 }}>
       <Banner tone={status.banner} title={status.title}>
         {status.text}{booking.decline_reason ? ` Reason: ${booking.decline_reason}` : ""}
+        {events.find((e) => e.to_status === "cancelled")?.note ? ` Reason: ${events.find((e) => e.to_status === "cancelled")!.note}` : ""}
       </Banner>
       <section className="ti-panel">
         <p className="ti-muted">Request number <b>{booking.request_no}</b></p>

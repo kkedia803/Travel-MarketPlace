@@ -56,7 +56,7 @@ export default async function TripsPage({ searchParams }: { searchParams: Promis
     <>
       <PageBand title={place ? `Trips to ${place}` : "Find trips"} sub="Departures from independent operators" />
       <div className="ti-wrap" style={{ paddingTop: 24, paddingBottom: 48, display: "grid", gap: 24 }}>
-        <form action="/trips" method="get" className="ti-panel" aria-label="Filters"
+        <form key={JSON.stringify(query)} action="/trips" method="get" className="ti-panel" aria-label="Filters"
           style={{ display: "grid", gap: 12, gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", alignItems: "end" }}>
           <Field label="Going to" as="select" name="destination" defaultValue={filters.destination ?? ""}>
             <option value="">Anywhere</option>
@@ -74,7 +74,7 @@ export default async function TripsPage({ searchParams }: { searchParams: Promis
             <option value="">All kinds</option>
             {CATEGORIES.map((c) => <option key={c} value={c}>{label(c)}</option>)}
           </Field>
-          <Field label="Max price per person" name="maxPrice" type="number" min={1} step={500} defaultValue={filters.maxPrice ?? ""} />
+          <Field label="Max price per person" name="maxPrice" type="number" min={1} defaultValue={filters.maxPrice ?? ""} />
           <Field label="Sort by" as="select" name="sort" defaultValue={filters.sort}>
             <option value="soonest">Soonest</option>
             <option value="price_low">Price: low to high</option>

@@ -44,7 +44,7 @@ export function ApplyForm() {
   const router = useRouter()
   const { run, busy, status, errors } = useSubmit()
   return (
-    <form className="ti-panel" style={grid} onSubmit={async (event) => {
+    <form method="post" className="ti-panel" style={grid} onSubmit={async (event) => {
       const { form, text } = values(event)
       const result = await run(() => send("POST", "/operator", {
         name: text("name"), about: text("about"), phone: text("phone"), email: text("email"), acceptTerms: form.get("terms") === "on",
@@ -66,7 +66,7 @@ export function ApplyForm() {
 export function OperatorProfile({ about, phone, email }: { about: string; phone: string; email: string }) {
   const { run, busy, status, errors } = useSubmit()
   return (
-    <form className="ti-panel" style={grid} onSubmit={(event) => {
+    <form method="post" className="ti-panel" style={grid} onSubmit={(event) => {
       const { text } = values(event)
       void run(() => send("PATCH", "/operator", { about: text("about"), phone: text("phone"), email: text("email") }), "Saved.")
     }}>
@@ -90,7 +90,7 @@ export function BasicsForm({ tripId, initial, destinations, categories }:
   const router = useRouter()
   const { run, busy, status, errors } = useSubmit()
   return (
-    <form className="ti-panel" style={grid} onSubmit={async (event) => {
+    <form method="post" className="ti-panel" style={grid} onSubmit={async (event) => {
       const { text, number } = values(event)
       const payload = {
         destinationId: number("destinationId"), title: text("title"), description: text("description"), category: text("category"),
@@ -158,7 +158,7 @@ export function PlanForm({ tripId, days, images }: { tripId: string; days: Day[]
     setPlan((current) => current.map((day, i) => (i === index ? { ...day, [key]: value } : day)))
 
   return (
-    <form className="ti-panel" style={grid} onSubmit={async (event) => {
+    <form method="post" className="ti-panel" style={grid} onSubmit={async (event) => {
       event.preventDefault()
       const result = await run(() => send("PATCH", `/operator/trips/${tripId}`, {
         days: plan.map((d) => ({ title: d.title, description: d.description || undefined })),
@@ -203,7 +203,7 @@ export function Departures({ tripId, departures, cities }: { tripId: string; dep
       <h2>3. Dates and price</h2>
       {status}
       {departures.map((d) => (
-        <form key={d.id} style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "end" }} aria-label={`Departure ${d.startDate}`}
+        <form method="post" key={d.id} style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "end" }} aria-label={`Departure ${d.startDate}`}
           onSubmit={async (event) => {
             const { text, number } = values(event)
             const result = await run(() => send("PATCH", `/operator/departures/${d.id}`, {
@@ -221,7 +221,7 @@ export function Departures({ tripId, departures, cities }: { tripId: string; dep
           <Button size="sm" type="submit" variant="secondary">Update</Button>
         </form>
       ))}
-      <form style={grid} aria-label="Add a departure" onSubmit={async (event) => {
+      <form method="post" style={grid} aria-label="Add a departure" onSubmit={async (event) => {
         const element = event.currentTarget
         const { text, number } = values(event)
         const result = await run(() => send("POST", `/operator/trips/${tripId}/departures`, {
@@ -254,9 +254,10 @@ export function InclusionsForm({ tripId, kinds, inclusions, rooms }: {
 }) {
   const router = useRouter()
   const { run, busy, status } = useSubmit()
-  const [extra, setExtra] = useState(rooms)
+  // A stable key per row, so removing one never moves another row's typed values onto it.
+  const [extra, setExtra] = useState(() => rooms.map((room, i) => ({ ...room, key: `saved-${i}` })))
   return (
-    <form className="ti-panel" style={grid} onSubmit={async (event) => {
+    <form method="post" className="ti-panel" style={grid} onSubmit={async (event) => {
       const { form, text, number } = values(event)
       const result = await run(() => send("PATCH", `/operator/trips/${tripId}`, {
         inclusions: kinds.map(({ kind }) => ({ kind, included: form.get(`in-${kind}`) === "on", detail: text(`detail-${kind}`) || undefined })),
@@ -278,27 +279,31 @@ export function InclusionsForm({ tripId, kinds, inclusions, rooms }: {
       })}
       <h3>Room upgrades (optional)</h3>
       {extra.map((room, i) => (
-        <div key={i} style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "end" }}>
+        <div key={room.key} style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "end" }}>
           <Field label="Room name" name={`room-${i}`} defaultValue={room.name} required minLength={2} />
           <Field label="Extra per person (₹)" name={`extra-${i}`} type="number" min={0} defaultValue={room.extraPrice} required />
           <Button size="sm" variant="ghost" onClick={() => setExtra(extra.filter((_, x) => x !== i))}>Remove</Button>
         </div>
       ))}
-      <Button size="sm" variant="secondary" icon="plus" onClick={() => setExtra([...extra, { name: "", extraPrice: 0 }])}>Add a room option</Button>
+      <Button size="sm" variant="secondary" icon="plus" onClick={() => setExtra([...extra, { name: "", extraPrice: 0, key: crypto.randomUUID() }])}>Add a room option</Button>
       <Button type="submit" loading={busy}>Save inclusions</Button>
     </form>
   )
 }
 
-export function RevisionForm({ tripId, initial, categories }:
-  { tripId: string; initial: Pick<Basics, "title" | "description" | "category" | "effort" | "cancellationPolicy">; categories: readonly string[] }) {
+type Revisable = Pick<Basics, "title" | "description" | "category" | "effort" | "cancellationPolicy">
+
+export function RevisionForm({ tripId, live, pending, categories }:
+  { tripId: string; live: Revisable; pending: Partial<Revisable>; categories: readonly string[] }) {
+  // Start from what is already waiting, so a second change does not discard the first.
+  const initial = { ...live, ...pending }
   const router = useRouter()
   const { run, busy, status } = useSubmit()
   return (
-    <form className="ti-panel" style={grid} onSubmit={async (event) => {
+    <form method="post" className="ti-panel" style={grid} onSubmit={async (event) => {
       const { text } = values(event)
       const changes = Object.fromEntries(
-        (Object.keys(initial) as (keyof typeof initial)[]).filter((k) => text(k) !== initial[k]).map((k) => [k, text(k)]),
+        (Object.keys(live) as (keyof Revisable)[]).filter((k) => text(k) !== live[k]).map((k) => [k, text(k)]),
       )
       const result = await run(() => send("POST", `/operator/trips/${tripId}/revision`, changes), "Sent for review. The current version stays live.")
       if (!result.error) router.refresh()

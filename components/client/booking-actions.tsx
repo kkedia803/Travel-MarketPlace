@@ -41,7 +41,7 @@ export function ReviewForm({ id }: { id: string }) {
     else router.refresh()
   }
   return (
-    <form className="ti-panel" onSubmit={submit} style={{ display: "grid", gap: 12 }}>
+    <form method="post" className="ti-panel" onSubmit={submit} style={{ display: "grid", gap: 12 }}>
       <h3>How was the trip?</h3>
       {error && <Banner tone="danger" compact title={error} />}
       <Field label="Rating" name="rating" as="select" required defaultValue="">

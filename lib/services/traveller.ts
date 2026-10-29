@@ -20,7 +20,7 @@ const BOOKING_FIELDS = `id, request_no, status, seats, total, unit_price, discou
   departure:departures(start_date, pickup_point, city:cities(name)),
   trip:trips(id, slug, title, operator:operators(name, slug, support_phone), images:trip_images(url, alt)),
   travellers:booking_travellers(full_name, age),
-  events:booking_events(to_status, created_at),
+  events:booking_events(to_status, created_at, note),
   review:reviews(rating, body)`
 
 export async function myBookings(db: Db, userId: string) {

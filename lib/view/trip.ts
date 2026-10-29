@@ -11,7 +11,7 @@ export const loadTrip = cache(async (slug: string) => {
     const trip = await getTrip(await createClient(), slug)
     const today = todayInIndia()
     const departures = trip.departures.flatMap((d) =>
-      d.status === "open" && d.start_date > today && d.seats_taken < d.capacity && isPlainDate(d.start_date)
+      trip.status === "approved" && d.status === "open" && d.start_date > today && d.seats_taken < d.capacity && isPlainDate(d.start_date)
         ? [{
             id: d.id, date: d.start_date, city: d.city?.name ?? "", price: d.price, discount: d.discount_percent,
             seatsLeft: d.capacity - d.seats_taken, pickup: d.pickup_point,

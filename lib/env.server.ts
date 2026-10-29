@@ -4,7 +4,6 @@ import "server-only"
 export const serverEnv = {
   serviceRoleKey: () => required("SUPABASE_SERVICE_ROLE_KEY"),
   cronSecret: () => process.env.CRON_SECRET,
-  turnstileSecret: () => process.env.TURNSTILE_SECRET_KEY,
   resendKey: () => process.env.RESEND_API_KEY,
   emailFrom: () => process.env.EMAIL_FROM ?? "TracoIt <no-reply@example.com>",
   emailCaptureUrl: () => process.env.EMAIL_CAPTURE_URL,

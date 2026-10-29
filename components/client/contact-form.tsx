@@ -21,7 +21,7 @@ export function ContactForm() {
     }
   }
   return (
-    <form onSubmit={submit} className="ti-panel" style={{ display: "grid", gap: 12 }}>
+    <form method="post" onSubmit={submit} className="ti-panel" style={{ display: "grid", gap: 12 }}>
       {status && <Banner tone={status.tone} compact title={status.text} />}
       <Field label="Your name" name="name" required minLength={2} error={errors.name} />
       <Field label="Email" name="email" type="email" required error={errors.email} />

@@ -41,7 +41,7 @@ export function CheckoutForm({ departureId, roomId, seats, total, date, name, ph
   }
 
   return (
-    <form onSubmit={submit} style={{ display: "grid", gap: 16 }}>
+    <form method="post" onSubmit={submit} style={{ display: "grid", gap: 16 }}>
       {message && <Banner tone="danger" compact title={message} />}
       {Array.from({ length: seats }, (_, i) => (
         <fieldset key={i} className="ti-panel" style={{ display: "grid", gap: 12 }}>

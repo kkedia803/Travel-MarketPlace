@@ -132,3 +132,23 @@ describe("privileges", () => {
              or (p in ('INSERT','UPDATE') and has_any_column_privilege('anon', c.oid, p)))`)).toBe("")
   })
 })
+
+describe("second review", () => {
+  it("rejects photo paths that would break rendering", async () => {
+    const operator = await newOperator(admin)
+    const trip = await newTrip(operator)
+    for (const url of ["/placeholder/lake.jpg?x=1", "/a.jpg#b", "//evil.example/a.jpg"]) {
+      expect((await operator.db.from("trip_images").insert({ trip_id: trip, url })).error?.message, url).toMatch(/check constraint/)
+    }
+  })
+
+  it("limits requests even when the database is called directly", async () => {
+    const traveller = await newUser()
+    const departures = []
+    for (let i = 0; i < 11; i++) departures.push((await liveTrip(admin)).departureId)
+    const results = []
+    for (const departureId of departures) results.push(await traveller.db.rpc("create_booking", bookingArgs(departureId)))
+    expect(results.filter((r) => !r.error)).toHaveLength(10)
+    expect(results.at(-1)!.error?.message).toBe("rate_limited")
+  }, 120_000)
+})

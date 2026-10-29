@@ -45,7 +45,7 @@ export function Action({ label, path, method = "POST", body, variant = "secondar
       {!open ? (
         <Button size="sm" variant={variant} loading={busy} onClick={() => (reason || confirm ? setOpen(true) : void run())}>{label}</Button>
       ) : (
-        <form onSubmit={submit} style={{ display: "grid", gap: 6 }}>
+        <form method="post" onSubmit={submit} style={{ display: "grid", gap: 6 }}>
           {confirm && <p>{confirm}</p>}
           {reason && <Field label="Reason" name="reason" required maxLength={500} />}
           <Button size="sm" variant={variant} type="submit" loading={busy}>{label}: confirm</Button>

@@ -34,6 +34,7 @@ export async function getTrip(db: Db, slug: string) {
          reviews(author_name, rating, body, created_at)`,
       )
       .eq("slug", slug)
+      .eq("reviews.hidden", false)
       .order("day_number", { referencedTable: "trip_days" })
       .order("position", { referencedTable: "trip_images" })
       .order("start_date", { referencedTable: "departures" })

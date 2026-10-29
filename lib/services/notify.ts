@@ -13,7 +13,7 @@ export async function notifyBooking(bookingId: string, event: BookingEvent) {
     const service = serviceClient()
     const { data } = await service
       .from("bookings")
-      .select("request_no, total, seats, traveller_id, decline_reason, departure:departures(start_date), trip:trips(title, operator:operators(support_email))")
+      .select("request_no, total, seats, traveller_id, decline_reason, events:booking_events(to_status, note), departure:departures(start_date), trip:trips(title, operator:operators(support_email))")
       .eq("id", bookingId)
       .single()
     if (!data?.trip || !data.departure) return
@@ -24,14 +24,15 @@ export async function notifyBooking(bookingId: string, event: BookingEvent) {
     const traveller = (await service.auth.admin.getUserById(data.traveller_id)).data.user?.email
     const operator = data.trip.operator?.support_email
 
+    const cancelNote = data.events.find((e) => e.to_status === "cancelled")?.note
     const forTraveller = {
       requested: "Request sent. Your seats are not confirmed until the operator accepts.",
       accepted: "The operator accepted your request. Your seats are confirmed.",
       declined: `The operator declined your request. Reason: ${data.decline_reason ?? "not given"}`,
-      cancelled: "This booking is cancelled.",
+      cancelled: `This booking is cancelled.${cancelNote ? ` Reason: ${cancelNote}` : ""}`,
     }[event]
     if (traveller) {
-      await sendEmail({ to: traveller, subject: `${data.request_no}: ${event}`, text: `${forTraveller}\n\n${summary}\n\n${site}/trips` })
+      await sendEmail({ to: traveller, subject: `${data.request_no}: ${event}`, text: `${forTraveller}\n\n${summary}\n\n${site}/bookings/${bookingId}` })
     }
     if (operator && (event === "requested" || event === "cancelled")) {
       const lead = event === "requested" ? "New seat request. Reply within 48 hours." : "A booking was cancelled."

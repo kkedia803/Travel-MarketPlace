@@ -22,3 +22,9 @@ article.ti-wrap > h1 { font-size: 32px; line-height: 38px; }
 .ti-wrap { grid-template-columns: minmax(0, 1fr); }
 .ti-wrap > * { min-width: 0; }
 .ti-tiles { grid-template-columns: none; }
+/* Phones keep the compare control, and every trip kind can be swiped to. */
+@media (max-width: 720px) {
+  .ti-grid .ti-card-ft:has(.ti-check) { display: flex; }
+  .ti-grid .ti-card-ft:has(.ti-check) .ti-btn { display: none; }
+  .ti-tiles { overflow-x: auto; }
+}

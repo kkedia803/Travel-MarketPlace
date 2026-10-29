@@ -85,8 +85,12 @@ test("saving and comparing", async ({ page }) => {
   const traveller = await account("Ravi Kumar")
   await page.goto("/sign-in?next=/trips")
   await signIn(page, traveller)
-  await page.getByRole("button", { name: "Save trip" }).first().click()
-  await expect(page.getByRole("button", { name: "Remove from saved" })).toHaveCount(1)
+  // A click before the page is interactive does nothing, so retry until it takes.
+  await expect(async () => {
+    const save = page.getByRole("button", { name: "Save trip" }).first()
+    if ((await page.getByRole("button", { name: "Remove from saved" }).count()) === 0) await save.click()
+    await expect(page.getByRole("button", { name: "Remove from saved" })).toHaveCount(1, { timeout: 1000 })
+  }).toPass()
   await page.goto("/saved")
   await expect(page.getByRole("button", { name: "Remove from saved" })).toHaveCount(1)
   await page.goto("/account")

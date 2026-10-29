@@ -4,7 +4,6 @@ import { NextResponse, type NextRequest } from "next/server"
 import { z } from "zod"
 import type { Database } from "@/lib/database.types"
 import { publicEnv } from "@/lib/env"
-import { serverEnv } from "@/lib/env.server"
 import { AppError, unwrap } from "@/lib/errors"
 import { createClient } from "@/lib/supabase/server"
 import { serviceClient } from "@/lib/supabase/service"
@@ -116,15 +115,4 @@ export function idParam(context: Context, name = "id") {
   const result = z.uuid().safeParse(context.params[name])
   if (!result.success) throw new AppError(404, "not_found", "Not found.")
   return result.data
-}
-
-export async function verifyCaptcha(token: string | undefined) {
-  const secret = serverEnv.turnstileSecret()
-  if (!secret) return
-  const response = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
-    method: "POST",
-    body: new URLSearchParams({ secret, response: token ?? "" }),
-  })
-  const result = (await response.json()) as { success?: boolean }
-  if (!result.success) throw new AppError(422, "captcha", "Please complete the verification.")
 }

@@ -13,13 +13,13 @@ export function ProfileForm({ fullName, phone, email }: { fullName: string; phon
     event.preventDefault()
     const form = new FormData(event.currentTarget)
     const result = await send("PATCH", "/me", {
-      fullName: String(form.get("fullName")), phone: String(form.get("phone")) || undefined,
+      fullName: String(form.get("fullName")), phone: String(form.get("phone")).trim() || null,
     })
     setMessage(result.error ? { tone: "danger", text: result.error.message } : { tone: "success", text: "Saved." })
     if (!result.error) router.refresh()
   }
   return (
-    <form className="ti-panel" onSubmit={submit} style={{ display: "grid", gap: 12 }}>
+    <form method="post" className="ti-panel" onSubmit={submit} style={{ display: "grid", gap: 12 }}>
       {message && <Banner tone={message.tone} compact title={message.text} />}
       <Field label="Email" value={email} readOnly />
       <Field label="Full name" name="fullName" defaultValue={fullName} required minLength={2} />

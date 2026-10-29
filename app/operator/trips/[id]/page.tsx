@@ -16,6 +16,12 @@ import { TRIP_STATUS } from "@/lib/view/trip-status"
 
 export const metadata: Metadata = { title: "Manage trip", robots: { index: false } }
 
+function fromRevision(value: unknown) {
+  if (!value || typeof value !== "object") return {}
+  const { cancellation_policy, ...rest } = value as Record<string, string>
+  return { ...rest, ...(cancellation_policy ? { cancellationPolicy: cancellation_policy } : {}) }
+}
+
 export default async function ManageTripPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
   if (!z.uuid().safeParse(id).success) notFound()
@@ -71,8 +77,9 @@ export default async function ManageTripPage({ params }: { params: Promise<{ id:
         </section>
       )}
       {(trip.status === "approved" || trip.status === "paused") && (
-        <RevisionForm tripId={trip.id} categories={CATEGORIES}
-          initial={{ title: trip.title, description: trip.description, category: trip.category, effort: trip.effort, cancellationPolicy: trip.cancellation_policy }} />
+        <RevisionForm key={JSON.stringify(trip.private?.pending_revision)} tripId={trip.id} categories={CATEGORIES}
+          live={{ title: trip.title, description: trip.description, category: trip.category, effort: trip.effort, cancellationPolicy: trip.cancellation_policy }}
+          pending={fromRevision(trip.private?.pending_revision)} />
       )}
     </div>
   )

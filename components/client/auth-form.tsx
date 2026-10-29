@@ -45,7 +45,7 @@ export function AuthForm({ mode, next }: { mode: "sign-in" | "register"; next?: 
   if (notice) return <Banner tone="info" title="Almost there">{notice}</Banner>
 
   return (
-    <form className="ti-auth-form" onSubmit={submit}>
+    <form method="post" className="ti-auth-form" onSubmit={submit}>
       <h1>{register ? "Create your account" : "Welcome back"}</h1>
       <p className="ti-muted">{register ? "Save trips and send booking requests." : "Sign in to see your saved trips and requests."}</p>
       <Button variant="secondary" size="lg" block onClick={google}>Continue with Google</Button>

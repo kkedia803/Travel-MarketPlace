@@ -30,6 +30,7 @@ const DATABASE_ERRORS: Record<string, [number, string]> = {
   trip_incomplete: [422, "Add an itinerary, a photo, inclusions and a departure before submitting."],
   operator_not_verified: [409, "Verify the operator before approving their trip."],
   not_pending: [409, "There is nothing waiting for review."],
+  rate_limited: [429, "Too many requests. Please try again later."],
   unknown_field: [422, "Those fields cannot be changed this way."],
   price_changed: [409, "The price or date changed while you were booking. Check it and try again."],
   revision_changed: [409, "The operator changed this proposal. Read it again before deciding."],

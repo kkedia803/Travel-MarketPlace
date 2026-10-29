@@ -18,9 +18,10 @@ export default async function AdminPage() {
   if (account.role !== "admin") notFound()
   const db = await createClient()
   const queue = await reviewQueue(db)
-  const [{ data: live }, { data: reviews }] = await Promise.all([
+  const [{ data: live }, { data: reviews }, { data: operators }] = await Promise.all([
     db.from("trips").select("id, title, status, operator:operators(name)").in("status", ["approved", "paused", "suspended"]).order("updated_at", { ascending: false }).limit(100),
     db.from("reviews").select("id, rating, body, author_name, hidden, trip:trips(title)").order("created_at", { ascending: false }).limit(50),
+    db.from("operators").select("id, name, status").neq("status", "pending").order("name").limit(200),
   ])
 
   return (
@@ -37,6 +38,20 @@ export default async function AdminPage() {
               <p>{o.support_phone} · {o.support_email}</p>
               <Action label="Verify" variant="primary" path={`/admin/operators/${o.id}/status`} body={{ status: "verified" }} />
               <Action label="Reject" path={`/admin/operators/${o.id}/status`} body={{ status: "rejected" }} reason="reason" />
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="all-operators">
+        <h2 id="all-operators">All operators</h2>
+        <ul style={list}>
+          {(operators ?? []).map((o) => (
+            <li key={o.id} className="ti-panel">
+              <b>{o.name}</b> <Tag tone={o.status === "verified" ? "leaf" : "danger"}>{o.status}</Tag>
+              {o.status === "verified"
+                ? <Action label="Suspend operator" variant="ghost" path={`/admin/operators/${o.id}/status`} body={{ status: "suspended" }} reason="reason" />
+                : <Action label="Verify again" path={`/admin/operators/${o.id}/status`} body={{ status: "verified" }} />}
             </li>
           ))}
         </ul>

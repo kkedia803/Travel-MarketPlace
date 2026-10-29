@@ -21,7 +21,7 @@ export default async function ComparePage({ searchParams }: { searchParams: Prom
   })))
   const trips = found.filter((t) => t !== null)
   const today = todayInIndia()
-  const next = (trip: (typeof trips)[number]) => trip.departures.find((d) => d.status === "open" && d.start_date > today)
+  const next = (trip: (typeof trips)[number]) => trip.departures.find((d) => d.status === "open" && d.start_date > today && d.seats_taken < d.capacity)
 
   const rows: [string, (t: (typeof trips)[number]) => string][] = [
     ["Price per person", (t) => { const d = next(t); return d ? formatRupees(discountedPrice(d.price, d.discount_percent)) : "No open date" }],

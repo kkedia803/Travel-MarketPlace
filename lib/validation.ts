@@ -1,5 +1,5 @@
 import { z } from "zod"
-import { isPlainDate } from "@/lib/dates"
+import { isPlainDate, todayInIndia } from "@/lib/dates"
 
 export const CATEGORIES = [
   "weekend", "mountains", "treks", "desert", "beaches", "pilgrimage", "heritage", "backpacking", "international",
@@ -31,10 +31,9 @@ export const contactSchema = z.strictObject({
   email: z.email().max(254),
   subject: text(1, 160),
   message: text(10, 5000),
-  captchaToken: z.string().max(4000).optional(),
 })
 
-export const profileSchema = z.strictObject({ fullName: text(2, 120).optional(), phone: phone.optional() })
+export const profileSchema = z.strictObject({ fullName: text(2, 120).optional(), phone: phone.nullable().optional() })
 
 export const bookingSchema = z.strictObject({
   departureId: uuid,
@@ -110,7 +109,7 @@ export const revisionSchema = z
 
 const departureFields = {
   cityId: z.number().int().positive(),
-  startDate: plainDate,
+  startDate: plainDate.refine((value) => value > todayInIndia(), "Choose a future date"),
   price: z.number().int().min(1).max(1_000_000),
   discountPercent: z.number().int().min(0).max(90),
   capacity: z.number().int().min(1).max(200),
