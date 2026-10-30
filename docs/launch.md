@@ -7,7 +7,8 @@
 2. **First admin.** Sign up on the site, then in the SQL editor:
    `update public.profiles set role = 'admin' where id = (select id from auth.users where email = 'you@example.com');`
 3. **Accounts that existed before:** `insert into public.profiles (id) select id from auth.users on conflict do nothing;`
-4. **Supabase Auth settings.** Turn on email confirmation and leaked-password protection, set the
+4. **Supabase Auth settings.** Turn on email confirmation and leaked-password protection and secure
+   password change (so a password cannot be changed from an old session), set the
    site URL, add `<site>/auth/callback` as a redirect URL, configure Google sign-in, set your own SMTP.
 5. **Environment variables** on the host: everything in `.env.example`.
 6. **Email** (Resend or another provider): verify the sender domain.
