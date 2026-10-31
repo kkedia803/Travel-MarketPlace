@@ -25,8 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function TripPage({ params }: Props) {
-  const { trip, departures } = await loadTrip((await params).slug)
-  const account = await currentAccount()
+  const [{ trip, departures }, account] = await Promise.all([params.then((p) => loadTrip(p.slug)), currentAccount()])
   const staff = Boolean(account && account.role !== "traveller")
   const saved = account
     ? Boolean((await (await createClient()).from("wishlists").select("trip_id").eq("trip_id", trip.id).maybeSingle()).data)

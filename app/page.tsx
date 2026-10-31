@@ -6,10 +6,8 @@ import { TripCard, TripGrid } from "@/components/trip"
 import { ButtonLink, Chip } from "@/components/ui"
 import { todayInIndia } from "@/lib/dates"
 import { formatRupees } from "@/lib/money"
-import { getPlaces, searchTrips } from "@/lib/services/catalog"
-import { createClient } from "@/lib/supabase/server"
-import { searchSchema } from "@/lib/validation"
 import { monthOptions, toCard } from "@/lib/view/cards"
+import { homeData } from "@/lib/view/home"
 import { keepStaffOnDashboard } from "@/lib/view/guard"
 
 const TILES = [
@@ -55,17 +53,12 @@ function FinderField({ icon, label, name, children }: { icon: IconName; label: s
 
 export default async function Home() {
   await keepStaffOnDashboard()
-  const db = await createClient()
-  const [places, soon, byDestination] = await Promise.all([
-    getPlaces(db),
-    searchTrips(db, searchSchema.parse({})),
-    Promise.all(DESTINATIONS.map(([slug]) => searchTrips(db, searchSchema.parse({ destination: slug, sort: "price_low" })))),
-  ])
+  const { places, soon, byDestination } = await homeData(DESTINATIONS.map(([slug]) => slug))
   const months = monthOptions(todayInIndia())
   const deals = soon.trips.filter((t) => t.discount_percent > 0).slice(0, 4)
   // Destinations with trips come first; the rest stay browsable without a price.
   const destinations = DESTINATIONS.map(([slug, name, photo], i) => ({
-    slug, name, photo, count: byDestination[i]!.total, from: byDestination[i]!.trips[0]?.final_price,
+    slug, name, photo, count: byDestination[i]!.total, from: byDestination[i]!.from,
   })).sort((a, b) => Number(b.count > 0) - Number(a.count > 0)).slice(0, 8)
 
   return (

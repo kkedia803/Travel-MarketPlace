@@ -104,14 +104,14 @@ export function Footer({ role }: { role: Role }) {
   const column = (title: string, links: [string, string][]) => (
     <div>
       <h2 style={{ fontSize: 15, marginBottom: 10, color: "var(--on-night)" }}>{title}</h2>
-      {links.map(([label, href]) => <Link key={label} href={href}>{label}</Link>)}
+      {links.map(([label, href]) => <Link key={label} href={href} prefetch={false}>{label}</Link>)}
     </div>
   )
   if (role === "operator" || role === "admin") {
     return (
       <footer className="ti-foot">
         <div className="ti-wrap" style={{ display: "flex", flexWrap: "wrap", gap: 20 }}>
-          <Link href="/terms">Terms</Link><Link href="/privacy">Privacy</Link><Link href="/terms/partners">Partner terms</Link><Link href="/contact">Contact us</Link>
+          <Link prefetch={false} href="/terms">Terms</Link><Link prefetch={false} href="/privacy">Privacy</Link><Link prefetch={false} href="/terms/partners">Partner terms</Link><Link prefetch={false} href="/contact">Contact us</Link>
         </div>
       </footer>
     )
