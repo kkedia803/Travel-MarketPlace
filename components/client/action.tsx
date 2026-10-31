@@ -3,7 +3,8 @@
 import { useRouter } from "next/navigation"
 import { useState, type FormEvent } from "react"
 import { send } from "@/components/client/api"
-import { Button, Field, type Variant } from "@/components/ui"
+import { Button } from "@/components/client/button"
+import { Field, type Variant } from "@/components/ui"
 
 type Props = {
   label: string

@@ -15,7 +15,6 @@ tests, and a dependency audit with no known vulnerabilities.
 | 7 Hardening | `phase-7-done` |
 
 ## Not verified
-- CI on GitHub has not run.
 - Real Supabase project, Cloudinary, email delivery, Google sign-in, real phones and Safari.
 - Speed was measured on a local build with a simulated slow phone, not on real hosting.
 

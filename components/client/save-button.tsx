@@ -3,11 +3,13 @@
 import { usePathname, useRouter } from "next/navigation"
 import { useState } from "react"
 import { send } from "@/components/client/api"
+import { useReady } from "@/components/client/button"
 import { Icon } from "@/components/icon"
 
 export function SaveButton({ tripId, initiallySaved, signedIn }: { tripId: string; initiallySaved: boolean; signedIn: boolean }) {
   const [saved, setSaved] = useState(initiallySaved)
   const router = useRouter()
+  const ready = useReady()
   const path = usePathname()
 
   async function toggle() {
@@ -20,7 +22,7 @@ export function SaveButton({ tripId, initiallySaved, signedIn }: { tripId: strin
   }
 
   return (
-    <button type="button" className={`ti-heart${saved ? " is-on" : ""}`} onClick={toggle} aria-pressed={saved}
+    <button type="button" className={`ti-heart${saved ? " is-on" : ""}`} onClick={toggle} disabled={!ready} aria-pressed={saved}
       aria-label={saved ? "Remove from saved" : "Save trip"}>
       <Icon name="heart" size={17} filled={saved} stroke={2.2} />
     </button>

@@ -1,7 +1,8 @@
 "use client"
 
 import { useState, type FormEvent } from "react"
-import { Banner, Button, Field } from "@/components/ui"
+import { Button } from "@/components/client/button"
+import { Banner, Field } from "@/components/ui"
 import { browserClient } from "@/lib/supabase/browser"
 
 export function ForgotPasswordForm() {

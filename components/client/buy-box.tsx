@@ -3,7 +3,8 @@
 import { useRouter } from "next/navigation"
 import { useState } from "react"
 import { Icon } from "@/components/icon"
-import { Button, Field } from "@/components/ui"
+import { Button, useReady } from "@/components/client/button"
+import { Field } from "@/components/ui"
 import { formatPlainDate, type PlainDate } from "@/lib/dates"
 import { discountedPrice, formatRupees } from "@/lib/money"
 
@@ -15,6 +16,7 @@ export function BuyBox({ departures, rooms, operator, phone }: { departures: Dep
   const [seats, setSeats] = useState(1)
   const [roomId, setRoomId] = useState("")
   const router = useRouter()
+  const ready = useReady()
   const departure = departures.find((d) => d.id === departureId)
   const room = rooms.find((r) => r.id === roomId)
   const whatsapp = `https://wa.me/${phone.replace(/\D/g, "").replace(/^(\d{10})$/, "91$1")}`
@@ -42,9 +44,9 @@ export function BuyBox({ departures, rooms, operator, phone }: { departures: Dep
         </Field>
       )}
       <div className="ti-qty">
-        <button type="button" aria-label="Remove one traveller" disabled={count <= 1} onClick={() => setSeats(count - 1)}>−</button>
+        <button type="button" aria-label="Remove one traveller" disabled={!ready || count <= 1} onClick={() => setSeats(count - 1)}>−</button>
         <b aria-live="polite">{count} {count === 1 ? "traveller" : "travellers"}</b>
-        <button type="button" aria-label="Add one traveller" disabled={count >= Math.min(20, departure.seatsLeft)}
+        <button type="button" aria-label="Add one traveller" disabled={!ready || count >= Math.min(20, departure.seatsLeft)}
           onClick={() => setSeats(count + 1)}>+</button>
       </div>
       <Button size="lg" block iconRight="arrow"

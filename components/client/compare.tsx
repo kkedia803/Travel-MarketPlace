@@ -2,6 +2,7 @@
 
 import Link from "next/link"
 import { useSyncExternalStore } from "react"
+import { useReady } from "@/components/client/button"
 
 const KEY = "tracoit:compare"
 const listeners = new Set<() => void>()
@@ -24,9 +25,10 @@ function useCompare() {
 
 export function CompareCheck({ slug, title }: { slug: string; title: string }) {
   const { slugs, toggle } = useCompare()
+  const ready = useReady()
   return (
     <label className="ti-check">
-      <input type="checkbox" checked={slugs.includes(slug)} onChange={() => toggle(slug)} aria-label={`Compare ${title}`} />
+      <input type="checkbox" disabled={!ready} checked={slugs.includes(slug)} onChange={() => toggle(slug)} aria-label={`Compare ${title}`} />
       <span className="ti-box">✓</span>
       <span className="ti-check-text"><span>Compare</span></span>
     </label>

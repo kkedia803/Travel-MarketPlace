@@ -2,7 +2,8 @@
 
 import Link from "next/link"
 import { useState, type FormEvent } from "react"
-import { Banner, Button, Check, Field } from "@/components/ui"
+import { Button } from "@/components/client/button"
+import { Banner, Check, Field } from "@/components/ui"
 import { safeNext } from "@/lib/redirects"
 import { browserClient } from "@/lib/supabase/browser"
 

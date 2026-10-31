@@ -7,7 +7,9 @@ test("forms sent before the page is ready never put details in the address", asy
   await page.goto("/sign-in")
   await page.getByLabel("Email").fill("a@example.test")
   await page.getByLabel("Password").fill("hunter2-secret")
-  await page.getByRole("button", { name: "Sign in", exact: true }).click()
+  // Without scripts the button cannot work, so it stays disabled; Enter must not send the form either.
+  await expect(page.getByRole("button", { name: "Sign in", exact: true })).toBeDisabled()
+  await page.getByLabel("Password").press("Enter")
   await page.waitForLoadState()
   expect(page.url()).not.toContain("hunter2")
 })

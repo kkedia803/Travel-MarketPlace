@@ -3,7 +3,8 @@
 import { useRouter } from "next/navigation"
 import { useState, type FormEvent } from "react"
 import { send } from "@/components/client/api"
-import { Banner, Button, Field } from "@/components/ui"
+import { Button } from "@/components/client/button"
+import { Banner, Field } from "@/components/ui"
 import { browserClient } from "@/lib/supabase/browser"
 
 export function ProfileForm({ fullName, phone, email }: { fullName: string; phone: string; email: string }) {

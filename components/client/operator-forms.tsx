@@ -4,7 +4,8 @@ import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useState, type FormEvent, type ReactNode } from "react"
 import { send, type ApiError } from "@/components/client/api"
-import { Banner, Button, Check, Field } from "@/components/ui"
+import { Button } from "@/components/client/button"
+import { Banner, Check, Field } from "@/components/ui"
 
 function useSubmit() {
   const [error, setError] = useState<ApiError>()

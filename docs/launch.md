@@ -3,7 +3,7 @@
 ## Before
 
 1. **Database.** Take a backup (below). On a project that still has the old tables, run
-   `supabase/reset-old-schema.sql` once, then `npx supabase db push`.
+   `supabase/reset-old-schema.sql` once, then `npx supabase db push --remote`.
 2. **First admin.** Sign up on the site, then in the SQL editor:
    `update public.profiles set role = 'admin' where id = (select id from auth.users where email = 'you@example.com');`
 3. **Accounts that existed before:** `insert into public.profiles (id) select id from auth.users on conflict do nothing;`
