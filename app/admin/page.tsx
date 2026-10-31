@@ -26,7 +26,17 @@ export default async function AdminPage() {
 
   return (
     <div className="ti-wrap" style={{ paddingTop: 24, paddingBottom: 48, display: "grid", gap: 28 }}>
-      <h1>Admin</h1>
+      <h1 className="ti-staff-title">Admin dashboard</h1>
+      <div className="ti-staff-stats">
+        {[
+          ["Operators waiting", queue.operators.length, "#operators"],
+          ["Trips waiting", queue.trips.length, "#trips"],
+          ["Changes waiting", queue.revisions.length, "#revisions"],
+          ["Listed trips", (live ?? []).length, "#live"],
+        ].map(([label, value, anchor]) => (
+          <a key={label} href={anchor as string} className="ti-stat"><b>{value}</b><span>{label}</span></a>
+        ))}
+      </div>
 
       <section aria-labelledby="operators">
         <h2 id="operators">Operators waiting ({queue.operators.length})</h2>

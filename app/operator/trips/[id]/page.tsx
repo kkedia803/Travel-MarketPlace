@@ -23,6 +23,7 @@ function fromRevision(value: unknown) {
 }
 
 export default async function ManageTripPage({ params }: { params: Promise<{ id: string }> }) {
+  if ((await currentAccount())?.role === "admin") redirect("/admin")
   const { id } = await params
   if (!z.uuid().safeParse(id).success) notFound()
   if (!(await currentAccount())) redirect(`/sign-in?next=/operator/trips/${id}`)

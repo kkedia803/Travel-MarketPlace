@@ -19,10 +19,10 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   return (
     <html lang="en-IN" className={`${display.variable} ${sans.variable}`}>
       <body className="ti-page">
-        <Header accountName={account?.firstName ?? null} />
+        <Header accountName={account?.firstName ?? null} role={account?.role ?? null} />
         <main id="content">{children}</main>
-        <Footer />
-        <BottomNav />
+        <Footer role={account?.role ?? null} />
+        <BottomNav role={account?.role ?? null} />
       </body>
     </html>
   )

@@ -27,6 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function TripPage({ params }: Props) {
   const { trip, departures } = await loadTrip((await params).slug)
   const account = await currentAccount()
+  const staff = Boolean(account && account.role !== "traveller")
   const saved = account
     ? Boolean((await (await createClient()).from("wishlists").select("trip_id").eq("trip_id", trip.id).maybeSingle()).data)
     : false
@@ -41,7 +42,7 @@ export default async function TripPage({ params }: Props) {
   return (
     <div className="ti-wrap" style={{ paddingTop: 20, paddingBottom: 48, display: "grid", gap: 24 }}>
       <nav aria-label="Breadcrumb" className="ti-crumbs">
-        <Link href="/trips">Find trips</Link> › <Link href={`/trips?destination=${trip.destination?.slug}`}>{trip.destination?.name}</Link> › {trip.title}
+        {staff ? trip.destination?.name : <><Link href="/trips">Find trips</Link> › <Link href={`/trips?destination=${trip.destination?.slug}`}>{trip.destination?.name}</Link></>} › {trip.title}
       </nav>
       {trip.status !== "approved" && <Banner tone="warn" compact title="This trip is not currently open to the public." />}
 
@@ -49,7 +50,7 @@ export default async function TripPage({ params }: Props) {
         {main && (
           <div style={{ position: "relative", height: 380, borderRadius: "var(--radius-xl)", overflow: "hidden" }}>
             <Image src={main.url} alt={main.alt || trip.title} fill loading="eager" fetchPriority="high" quality={60} sizes="(max-width: 720px) 90vw, 66vw" style={{ objectFit: "cover" }} />
-            <SaveButton tripId={trip.id} initiallySaved={saved} signedIn={Boolean(account)} />
+            {!staff && <SaveButton tripId={trip.id} initiallySaved={saved} signedIn={Boolean(account)} />}
           </div>
         )}
         {others.length > 0 && (
@@ -99,8 +100,12 @@ export default async function TripPage({ params }: Props) {
           </section>
         </div>
         <aside aria-label="Book this trip" style={{ position: "sticky", top: 16, maxWidth: 420, width: "100%", justifySelf: "end" }}>
+          {staff ? (
+            <div className="ti-buy"><p><b>Preview</b></p><p>This is what travellers see. Booking needs a traveller account.</p></div>
+          ) : (
           <BuyBox departures={departures} operator={trip.operator?.name ?? "the operator"} phone={trip.operator?.support_phone ?? ""}
-            rooms={trip.rooms.map((r) => ({ id: r.id, name: r.name, extra: r.extra_price }))} />
+              rooms={trip.rooms.map((r) => ({ id: r.id, name: r.name, extra: r.extra_price }))} />
+          )}
         </aside>
       </div>
     </div>

@@ -8,10 +8,12 @@ import { myBookings } from "@/lib/services/traveller"
 import { currentAccount } from "@/lib/session"
 import { createClient } from "@/lib/supabase/server"
 import { STATUS } from "@/lib/view/status"
+import { keepStaffOnDashboard } from "@/lib/view/guard"
 
 export const metadata: Metadata = { title: "My trips", robots: { index: false } }
 
 export default async function BookingsPage() {
+  await keepStaffOnDashboard()
   const account = await currentAccount()
   if (!account) redirect("/sign-in?next=/bookings")
   const bookings = await myBookings(await createClient(), account.id)

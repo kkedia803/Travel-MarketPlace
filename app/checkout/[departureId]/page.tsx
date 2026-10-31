@@ -7,12 +7,14 @@ import { formatPlainDate, isPlainDate, todayInIndia } from "@/lib/dates"
 import { discountedPrice, formatRupees } from "@/lib/money"
 import { currentAccount } from "@/lib/session"
 import { createClient } from "@/lib/supabase/server"
+import { keepStaffOnDashboard } from "@/lib/view/guard"
 
 export const metadata: Metadata = { title: "Review and request", robots: { index: false } }
 
 type Props = { params: Promise<{ departureId: string }>; searchParams: Promise<{ seats?: string; room?: string }> }
 
 export default async function CheckoutPage({ params, searchParams }: Props) {
+  await keepStaffOnDashboard()
   const { departureId } = await params
   const query = await searchParams
   if (!z.uuid().safeParse(departureId).success) notFound()

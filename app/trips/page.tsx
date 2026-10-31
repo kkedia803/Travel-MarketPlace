@@ -11,6 +11,7 @@ import { currentAccount } from "@/lib/session"
 import { createClient } from "@/lib/supabase/server"
 import { CATEGORIES, searchSchema } from "@/lib/validation"
 import { monthOptions, monthRange, toCard } from "@/lib/view/cards"
+import { keepStaffOnDashboard } from "@/lib/view/guard"
 
 export const metadata: Metadata = { title: "Find trips" }
 
@@ -18,6 +19,7 @@ type Params = Record<string, string | string[] | undefined>
 const label = (value: string) => value[0]!.toUpperCase() + value.slice(1)
 
 export default async function TripsPage({ searchParams }: { searchParams: Promise<Params> }) {
+  await keepStaffOnDashboard()
   const raw = Object.fromEntries(
     Object.entries(await searchParams).flatMap(([k, v]) => (typeof v === "string" && v ? [[k, v]] : [])),
   ) as Record<string, string>
