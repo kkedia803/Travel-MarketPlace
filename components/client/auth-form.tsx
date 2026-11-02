@@ -57,7 +57,7 @@ export function AuthForm({ mode, next }: { mode: "sign-in" | "register"; next?: 
       <Field label="Password" name="password" type="password" required minLength={register ? 8 : 1}
         autoComplete={register ? "new-password" : "current-password"} hint={register ? "At least 8 characters" : undefined} />
       {register ? (
-        <Check required label={<>I accept the <Link href="/terms">terms</Link> and <Link href="/privacy">privacy policy</Link>.</>} />
+        <Check required label={<>I accept the <Link href="/terms" target="_blank">terms</Link> and <Link href="/privacy" target="_blank">privacy policy</Link> (drafts, open in a new tab).</>} />
       ) : (
         <Link href="/forgot-password" className="ti-forgot">Forgot password?</Link>
       )}

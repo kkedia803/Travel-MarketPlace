@@ -58,7 +58,7 @@ export function ApplyForm() {
       <Field label="About your trips" name="about" as="textarea" maxLength={2000} />
       <Field label="Business phone (WhatsApp)" name="phone" type="tel" required error={errors.phone} />
       <Field label="Business email" name="email" type="email" required error={errors.email} />
-      <Check name="terms" required label={<>I accept the <Link href="/terms/partners">partner terms</Link>.</>} />
+      <Check name="terms" required label={<>I accept the <Link href="/terms/partners" target="_blank">partner terms</Link> (draft, opens in a new tab).</>} />
       <Button type="submit" loading={busy}>Send application</Button>
     </form>
   )
