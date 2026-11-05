@@ -1,5 +1,8 @@
 import { Prose } from "@/components/prose"
-import credits from "@/public/samples/credits.json"
+import list from "@/public/samples/credits.json"
+
+type Credit = { file: string; alt: string; author: string; source: string; license: string; licenseUrl: string }
+const credits = list as Credit[]
 
 export const metadata = { title: "Photo credits" }
 
