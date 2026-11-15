@@ -12,3 +12,6 @@ test-results
 # database backups and dumps must never be committed
 *.dump
 backups/
+
+# generated sample data contains an email address and phone number
+sample-trips.sql
