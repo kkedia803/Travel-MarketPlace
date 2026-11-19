@@ -29,7 +29,14 @@ begin
   insert into public.destinations (slug, name, region) values ('vrindavan','Vrindavan','Uttar Pradesh') on conflict do nothing;
 
   for t in select * from jsonb_array_elements($json$__TRIPS__$json$::jsonb) loop
-    continue when exists (select 1 from public.trips where slug = t ->> 'slug');
+    -- A trip that is already there only gets its photos refreshed.
+    select id into v_trip from public.trips where slug = t ->> 'slug' and operator_id = v_operator;
+    if v_trip is not null then
+      delete from public.trip_images where trip_id = v_trip;
+      insert into public.trip_images (trip_id, url, alt, position)
+        select v_trip, x ->> 'url', x ->> 'alt', o from jsonb_array_elements(t -> 'images') with ordinality as a(x, o);
+      continue;
+    end if;
     select id into strict v_dest from public.destinations where slug = t ->> 'dest';
     select id into strict v_city from public.cities where slug = t ->> 'city';
     insert into public.trips (operator_id, destination_id, slug, title, description, category, effort, duration_days,

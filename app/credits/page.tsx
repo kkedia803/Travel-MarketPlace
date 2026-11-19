@@ -9,7 +9,7 @@ export const metadata = { title: "Photo credits" }
 export default function Credits() {
   return (
     <Prose title="Photo credits">
-      <p>Destination photos come from Wikimedia Commons and are used under their licences. They have been resized.</p>
+      <p>Destination photos come from Wikimedia Commons and are used under their licences. They have been resized and are served from our image host.</p>
       <ul style={{ display: "grid", gap: 8 }}>
         {credits.map((photo) => (
           <li key={photo.file}>

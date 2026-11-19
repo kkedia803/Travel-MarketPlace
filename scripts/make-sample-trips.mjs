@@ -1,5 +1,7 @@
-// Downloads openly licensed photos from Wikimedia Commons and writes the SQL that adds sample trips.
-//   node scripts/make-sample-trips.mjs seller@example.com 9876543210
+// Takes openly licensed photos from Wikimedia Commons, uploads them to your Cloudinary account and
+// writes the SQL that adds sample trips. Keys are read from your env file and never printed:
+//   node --env-file=.env.local scripts/make-sample-trips.mjs seller@example.com 9876543210
+import { createHash } from "node:crypto"
 import { mkdir, readFile, writeFile } from "node:fs/promises"
 
 const [email, phone] = process.argv.slice(2)
@@ -8,6 +10,14 @@ if (!email?.includes("@") || !/^\+?[0-9]{8,15}$/.test(phone ?? "")) {
   process.exit(1)
 }
 
+const { CLOUDINARY_CLOUD_NAME: cloud, CLOUDINARY_API_KEY: apiKey, CLOUDINARY_API_SECRET: apiSecret } = process.env
+if (!cloud || !apiKey || !apiSecret) {
+  console.error("CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY and CLOUDINARY_API_SECRET are needed.")
+  console.error("Put them in .env.local and run with: node --env-file=.env.local scripts/make-sample-trips.mjs ...")
+  process.exit(1)
+}
+
+const UPLOAD = process.env.SAMPLE_CLOUDINARY_API ?? `https://api.cloudinary.com/v1_1/${cloud}/image/upload`
 const API = process.env.SAMPLE_WIKI_API ?? "https://commons.wikimedia.org/w/api.php"
 const HEADERS = { "User-Agent": "TracoItSampleData/1.0 (one-off sample photo download)" }
 const FREE = /^(cc0|public domain|cc by(-sa)? [0-9.]+( [a-z]{2})?)$/i
@@ -25,10 +35,27 @@ async function get(url) {
   throw new Error("The photo site is still refusing. Wait a few minutes and run this again.")
 }
 
+/** Signed upload. The same name is used each time, so running again replaces rather than duplicates. */
+async function upload(bytes, name) {
+  const fields = { overwrite: "true", public_id: `tracoit/samples/${name}`, timestamp: String(Math.floor(Date.now() / 1000)) }
+  const payload = Object.keys(fields).sort().map((key) => `${key}=${fields[key]}`).join("&")
+  const form = new FormData()
+  for (const [key, value] of Object.entries(fields)) form.append(key, value)
+  form.append("api_key", apiKey)
+  form.append("signature", createHash("sha1").update(payload + apiSecret).digest("hex"))
+  form.append("file", new Blob([bytes], { type: "image/jpeg" }), `${name}.jpg`)
+  const response = await fetch(UPLOAD, { method: "POST", body: form })
+  const result = await response.json().catch(() => ({}))
+  if (!response.ok || !result.secure_url) {
+    throw new Error(`Cloudinary refused the upload: ${result.error?.message ?? response.status}`)
+  }
+  return result.secure_url
+}
+
 const text = (value) => (value ?? "").replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim()
 const wanted = JSON.parse(await readFile("supabase/samples/photos.json", "utf8"))
 const trips = JSON.parse(await readFile("supabase/samples/trips.json", "utf8"))
-await mkdir("public/samples", { recursive: true })
+await mkdir("public/samples", { recursive: true }) // holds only the photo credit list
 
 const credits = []
 const images = {}
@@ -47,11 +74,11 @@ for (const [place, files] of Object.entries(wanted)) {
     const info = byTitle.get(`File:${name}`)
     const license = text(info?.extmetadata?.LicenseShortName?.value)
     if (!info || info.mime !== "image/jpeg" || !FREE.test(license)) continue
-    const file = `${place}-${images[place].length + 1}.jpg`
-    await writeFile(`public/samples/${file}`, Buffer.from(await (await get(info.thumburl)).arrayBuffer()))
-    images[place].push({ url: `/samples/${file}`, alt })
+    const file = `${place}-${images[place].length + 1}`
+    const url = await upload(Buffer.from(await (await get(info.thumburl)).arrayBuffer()), file)
+    images[place].push({ url, alt })
     credits.push({
-      file, alt, license, licenseUrl: info.extmetadata?.LicenseUrl?.value ?? "",
+      file, url, alt, license, licenseUrl: info.extmetadata?.LicenseUrl?.value ?? "",
       author: text(info.extmetadata?.Artist?.value) || "Unknown", source: info.descriptionurl,
     })
     await pause(1_000)
@@ -70,4 +97,5 @@ const sql = (await readFile("supabase/samples/template.sql", "utf8"))
 await writeFile("public/samples/credits.json", JSON.stringify(credits, null, 1) + "\n")
 await writeFile("sample-trips.sql", sql)
 console.log(`\nDone: ${ready.length} trips, ${credits.length} photos.`)
-console.log("Look through public/samples/, then commit and push that folder, and run sample-trips.sql in Supabase.")
+console.log("1. Run sample-trips.sql in the Supabase SQL editor.")
+console.log("2. Commit and push public/samples/credits.json so the photo credits page lists these photos.")
