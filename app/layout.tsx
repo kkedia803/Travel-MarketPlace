@@ -1,43 +1,29 @@
-import type React from "react"
-import type { Metadata } from "next"
-import { Inter } from "next/font/google"
+import type { Metadata, Viewport } from "next"
+import type { ReactNode } from "react"
+import { display, sans } from "@/app/fonts"
+import { BottomNav, Footer, Header } from "@/components/site"
+import { currentAccount } from "@/lib/session"
 import "./globals.css"
-import { ThemeProvider } from "@/components/theme-provider"
-import { AuthProvider } from "./contexts/auth-context"
-import { Toaster } from "@/components/ui/toaster"
-import { Header } from "./components/header"
-import { Footer } from "./components/footer"
-import SupabaseProvider from "./supabase-provider"
-
-const inter = Inter({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  title: "TracoIt",
-  description: "Find and book amazing travel experiences",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  title: { default: "TracoIt: group and backpacking trips", template: "%s | TracoIt" },
+  description: "Compare group and backpacking trips from independent operators and request your seats.",
+  icons: { icon: "/favicon.png" },
 }
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export const viewport: Viewport = { themeColor: "#15131f" }
+
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  const account = await currentAccount()
   return (
-    <html lang="en" suppressHydrationWarning>
-      <link rel="icon" href="/greenfav.png" sizes="any" />
-      <body className={inter.className} suppressHydrationWarning>
-        <SupabaseProvider>
-          <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
-            <AuthProvider>
-              <div className="flex min-h-screen flex-col font-sans">
-                <Header />
-                <main className="flex-1">{children}</main>
-                <Toaster />
-                <Footer />
-              </div>
-            </AuthProvider>
-          </ThemeProvider>
-        </SupabaseProvider>
+    <html lang="en-IN" className={`${display.variable} ${sans.variable}`}>
+      <body className="ti-page">
+        <Header accountName={account?.firstName ?? null} />
+        <main id="content">{children}</main>
+        <Footer />
+        <BottomNav />
       </body>
-    </html >
+    </html>
   )
 }

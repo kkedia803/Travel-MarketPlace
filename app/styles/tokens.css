@@ -1,0 +1,82 @@
+/* TracoIt Design System — generated from tokens.json */
+:root, [data-theme="light"] {
+  --ink: #15131f;
+  --muted: #535869;
+  --line: #e1e4eb;
+  --line-strong: #7d8395;
+  --surface: #ffffff;
+  --surface-soft: #f3f4f8;
+  --red: #cc340a;
+  --red-hover: #a92a07;
+  --on-red: #ffffff;
+  --sun: #ffc21a;
+  --sun-hover: #ebb000;
+  --sun-soft: #fff4d1;
+  --leaf: #0c6541;
+  --leaf-soft: #e3f4ec;
+  --blue: #2236b8;
+  --blue-soft: #eaedfd;
+  --warn-soft: #fff2c6;
+  --warn-ink: #7a5200;
+  --danger: #b3261e;
+  --danger-soft: #fde8e6;
+  --night: #15131f;
+  --night-raised: #2c293a;
+  --on-night: #ffffff;
+  --on-night-muted: #c9c8d4;
+  --dusk-1: #141c6b;
+  --dusk-2: #3b35a8;
+  --dusk-3: #a93f92;
+  --dusk-4: #f2603f;
+  --dusk-5: #ffb03a;
+  --scrim: rgba(10,9,20,0.75);
+  --scrim-solid: rgba(21,19,31,0.75);
+  --shadow-card: 0 1px 4px rgba(21,19,31,0.16);
+  --shadow-raised: 0 10px 30px rgba(21,19,31,0.18);
+  --shadow-float: 0 18px 50px rgba(21,19,31,0.28);
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-pill: 999px;
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 320ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --container: 1440px;
+  --gutter: 60px;
+  --gutter-mobile: 12px;
+  --header-height: 74px;
+  --touch-min: 44px;
+  --bp-sm: 720px;
+  --bp-lg: 1100px;
+}
+.display-hero { font-family: var(--font-display); font-size: 104px; line-height: 100px; font-weight: 800; }
+.display-hero-mobile { font-family: var(--font-display); font-size: 47px; line-height: 46px; font-weight: 800; }
+.display-l { font-family: var(--font-display); font-size: 56px; line-height: 58px; font-weight: 800; }
+.display-m { font-family: var(--font-display); font-size: 40px; line-height: 44px; font-weight: 800; }
+.h1 { font-family: var(--font-display); font-size: 32px; line-height: 38px; font-weight: 800; }
+.h2 { font-family: var(--font-display); font-size: 28px; line-height: 32px; font-weight: 800; }
+.h3 { font-family: var(--font-display); font-size: 20px; line-height: 26px; font-weight: 800; }
+.card-title { font-family: var(--font-display); font-size: 15px; line-height: 18px; font-weight: 700; }
+.price-xl { font-family: var(--font-display); font-size: 36px; line-height: 40px; font-weight: 800; }
+.price { font-family: var(--font-display); font-size: 21px; line-height: 26px; font-weight: 800; }
+.body-l { font-family: var(--font-body); font-size: 16px; line-height: 24px; font-weight: 400; }
+.body { font-family: var(--font-body); font-size: 14px; line-height: 20px; font-weight: 400; }
+.body-strong { font-family: var(--font-body); font-size: 14px; line-height: 20px; font-weight: 700; }
+.small { font-family: var(--font-body); font-size: 13px; line-height: 18px; font-weight: 400; }
+.caption { font-family: var(--font-body); font-size: 12px; line-height: 16px; font-weight: 400; }
+.label { font-family: var(--font-body); font-size: 12.5px; line-height: 16px; font-weight: 700; }
+.overline { font-family: var(--font-body); font-size: 11px; line-height: 14px; font-weight: 700; }
