@@ -11,6 +11,7 @@ import { myBooking } from "@/lib/services/traveller"
 import { currentAccount } from "@/lib/session"
 import { createClient } from "@/lib/supabase/server"
 import { STATUS } from "@/lib/view/status"
+import { keepStaffOnDashboard } from "@/lib/view/guard"
 
 export const metadata: Metadata = { title: "Your booking", robots: { index: false } }
 
@@ -18,6 +19,7 @@ const when = (value: string) =>
   new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" }).format(new Date(value))
 
 export default async function BookingPage({ params }: { params: Promise<{ id: string }> }) {
+  await keepStaffOnDashboard()
   const { id } = await params
   if (!z.uuid().safeParse(id).success) notFound()
   const account = await currentAccount()

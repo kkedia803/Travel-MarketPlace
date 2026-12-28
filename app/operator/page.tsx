@@ -18,6 +18,7 @@ const date = (value: string | undefined) => (value && isPlainDate(value) ? forma
 const wrap = { paddingTop: 24, paddingBottom: 48, display: "grid", gap: 24 } as const
 
 export default async function OperatorPage() {
+  if ((await currentAccount())?.role === "admin") redirect("/admin")
   if (!(await currentAccount())) redirect("/sign-in?next=/operator")
   const db = await createClient()
   const operator = await myOperator(db)

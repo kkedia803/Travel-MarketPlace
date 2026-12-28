@@ -9,10 +9,12 @@ import { discountedPrice, formatRupees } from "@/lib/money"
 import { getTrip } from "@/lib/services/catalog"
 import { createClient } from "@/lib/supabase/server"
 import { todayInIndia, isPlainDate } from "@/lib/dates"
+import { keepStaffOnDashboard } from "@/lib/view/guard"
 
 export const metadata: Metadata = { title: "Compare trips", robots: { index: false } }
 
 export default async function ComparePage({ searchParams }: { searchParams: Promise<{ trips?: string }> }) {
+  await keepStaffOnDashboard()
   const slugs = [...new Set(((await searchParams).trips ?? "").split(",").filter((s) => /^[a-z0-9-]{1,80}$/.test(s)))].slice(0, 3)
   const db = await createClient()
   const found = await Promise.all(slugs.map((slug) => getTrip(db, slug).catch((error) => {

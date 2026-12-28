@@ -10,6 +10,7 @@ import { CATEGORIES } from "@/lib/validation"
 export const metadata: Metadata = { title: "New trip", robots: { index: false } }
 
 export default async function NewTripPage() {
+  if ((await currentAccount())?.role === "admin") redirect("/admin")
   if (!(await currentAccount())) redirect("/sign-in?next=/operator/trips/new")
   const db = await createClient()
   if (!(await myOperator(db))) redirect("/operator")

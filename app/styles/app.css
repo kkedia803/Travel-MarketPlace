@@ -19,12 +19,75 @@ select.ti-native, .ti-fd select, .ti-fd input { appearance: none; background: tr
 article.ti-wrap > h2 { font-family: var(--font-display); font-size: 20px; line-height: 26px; font-weight: 800; margin-top: 8px; }
 article.ti-wrap > h1 { font-size: 32px; line-height: 38px; }
 /* Grid pages must not be widened by a long table or word inside them. */
-.ti-wrap { grid-template-columns: minmax(0, 1fr); }
+.ti-wrap:where(:not(.ti-tiles)) { grid-template-columns: minmax(0, 1fr); }
 .ti-wrap > * { min-width: 0; }
-.ti-tiles { grid-template-columns: none; }
 /* Phones keep the compare control, and every trip kind can be swiped to. */
 @media (max-width: 720px) {
   .ti-grid .ti-card-ft:has(.ti-check) { display: flex; }
   .ti-grid .ti-card-ft:has(.ti-check) .ti-btn { display: none; }
   .ti-tiles { overflow-x: auto; }
+}
+
+/* Home page */
+.ti-home { display: grid; gap: 48px; padding-top: 40px; padding-bottom: 56px; }
+.ti-home > section > .ti-shead { margin-bottom: 16px; }
+.ti-finder-tabs label { cursor: pointer; padding: 12px 16px; font-weight: 700; color: var(--muted); border-bottom: 3px solid transparent; }
+.ti-finder-tabs input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.ti-finder-tabs label:has(input:checked) { color: var(--ink); border-bottom-color: var(--red); }
+.ti-finder-tabs label:has(input:focus-visible) { outline: 3px solid var(--blue); outline-offset: -3px; }
+.ti-dest { display: grid; gap: 16px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ti-dest a { position: relative; display: block; height: 220px; border-radius: var(--radius-xl); overflow: hidden; color: #fff; box-shadow: var(--shadow-card); }
+.ti-dest a:nth-child(1), .ti-dest a:nth-child(n+6) { grid-column: span 2; }
+.ti-dest a:hover { box-shadow: var(--shadow-raised); }
+.ti-dest span { position: absolute; inset: auto 0 0 0; padding: 36px 16px 14px; background: linear-gradient(transparent, rgba(10,9,20,0.88)); }
+.ti-dest b { display: block; font-family: var(--font-display); font-size: 22px; line-height: 26px; }
+.ti-dest small { font-size: 13px; }
+.ti-budget { display: grid; gap: 16px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ti-budget a { display: grid; gap: 28px; padding: 22px; border-radius: var(--radius-xl); border: 2px solid var(--ink); background: var(--surface); }
+.ti-budget a:nth-child(1) { background: var(--sun); }
+.ti-budget a:nth-child(2) { background: var(--blue-soft); }
+.ti-budget a:nth-child(3) { background: var(--leaf-soft); }
+.ti-budget b { font-family: var(--font-display); font-size: 26px; line-height: 30px; }
+.ti-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.ti-mood { display: grid; gap: 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ti-mood a { position: relative; display: block; height: 180px; border-radius: var(--radius-xl); overflow: hidden; color: #fff; }
+.ti-mood span { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 18px; background: linear-gradient(rgba(10,9,20,0.15), rgba(10,9,20,0.85)); }
+.ti-mood b { font-family: var(--font-display); font-size: 24px; line-height: 28px; }
+.ti-why { display: grid; gap: 16px; grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--surface-soft); border-radius: var(--radius-xl); padding: 24px; }
+.ti-why h3 { font-size: 17px; margin: 10px 0 4px; }
+.ti-why span { display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--radius-md); background: var(--night); color: #fff; }
+.ti-faq details { border-bottom: 1px solid var(--line); padding: 14px 0; }
+.ti-faq summary { cursor: pointer; font-weight: 700; font-size: 15px; }
+.ti-faq p { margin-top: 8px; color: var(--muted); max-width: 70ch; }
+.ti-links { display: grid; gap: 20px; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); padding-top: 28px; }
+.ti-links h3 { font-size: 15px; margin-bottom: 8px; }
+.ti-links a { display: block; padding: 3px 0; color: var(--muted); }
+.ti-cta { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; border-radius: var(--radius-xl); padding: 32px; background: var(--night); color: #fff; }
+.ti-cta h2 { font-family: var(--font-display); font-size: 28px; line-height: 32px; }
+.ti-staff-stats { display: grid; gap: 12px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 720px) {
+  .ti-home { gap: 32px; padding-top: 24px; }
+  .ti-dest, .ti-budget, .ti-mood, .ti-why, .ti-links, .ti-staff-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .ti-dest a { height: 150px; }
+  .ti-mood { grid-template-columns: minmax(0, 1fr); }
+  .ti-why { padding: 14px; }
+}
+.ti-staff-title { font-family: var(--font-display); font-size: 32px; line-height: 38px; font-weight: 800; }
+
+/* Feedback and motion */
+.ti-progress { position: fixed; top: 0; left: 0; height: 3px; width: 100%; z-index: 100; transform-origin: left; background: linear-gradient(90deg, var(--red), var(--sun)); animation: ti-progress 8s cubic-bezier(0.1, 0.7, 0.1, 1) forwards; }
+@keyframes ti-progress { from { transform: scaleX(0.05); } 15% { transform: scaleX(0.5); } to { transform: scaleX(0.95); } }
+main > * { animation: ti-enter var(--duration-slow) var(--ease-out); }
+@keyframes ti-enter { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.ti-btn, .ti-chip, .ti-cats a, .ti-hact, .ti-tiles span, .ti-dest a, .ti-budget a, .ti-mood a { transition: transform var(--duration-fast) var(--ease-out), box-shadow var(--duration-base) var(--ease-out), background-color var(--duration-base) var(--ease-out); }
+.ti-btn:active:not(:disabled), .ti-chip:active, .ti-budget a:active, .ti-mood a:active, .ti-dest a:active { transform: scale(0.97); }
+.ti-dest a:hover, .ti-mood a:hover, .ti-budget a:hover, .ti-tiles a:hover span { transform: translateY(-3px); }
+/* A button waiting for the page to start looks normal, not switched off. */
+.ti-btn--primary:disabled[data-waiting] { background: var(--red); border-color: var(--red); color: var(--on-red); cursor: progress; }
+.ti-btn--secondary:disabled[data-waiting] { background: var(--surface); border-color: var(--ink); color: var(--ink); cursor: progress; }
+.ti-btn--dark:disabled[data-waiting] { background: var(--night); border-color: var(--night); color: var(--on-night); cursor: progress; }
+@media (prefers-reduced-motion: reduce) {
+  main > *, .ti-progress { animation: none; }
+  .ti-progress { transform: scaleX(0.6); }
+  .ti-btn, .ti-chip, .ti-dest a, .ti-budget a, .ti-mood a, .ti-tiles span { transition: none; }
 }

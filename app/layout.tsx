@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next"
-import type { ReactNode } from "react"
+import { Suspense, type ReactNode } from "react"
 import { display, sans } from "@/app/fonts"
+import { NavigationProgress } from "@/components/client/navigation-progress"
 import { BottomNav, Footer, Header } from "@/components/site"
 import { currentAccount } from "@/lib/session"
 import "./globals.css"
@@ -19,10 +20,13 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   return (
     <html lang="en-IN" className={`${display.variable} ${sans.variable}`}>
       <body className="ti-page">
-        <Header accountName={account?.firstName ?? null} />
+        <Suspense>
+          <NavigationProgress />
+        </Suspense>
+        <Header accountName={account?.firstName ?? null} role={account?.role ?? null} />
         <main id="content">{children}</main>
-        <Footer />
-        <BottomNav />
+        <Footer role={account?.role ?? null} />
+        <BottomNav role={account?.role ?? null} />
       </body>
     </html>
   )

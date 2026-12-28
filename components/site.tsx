@@ -21,10 +21,33 @@ function SearchBar({ compact }: { compact?: boolean }) {
   )
 }
 
-export function Header({ accountName }: { accountName: string | null }) {
+export type Role = "traveller" | "operator" | "admin" | null
+
+const STAFF_LINKS: Record<"operator" | "admin", [string, string, IconName][]> = {
+  operator: [["/operator", "Dashboard", "home"], ["/operator/trips/new", "New trip", "plus"], ["/account", "Account", "user"]],
+  admin: [["/admin", "Dashboard", "home"], ["/account", "Account", "user"]],
+}
+
+export function Header({ accountName, role }: { accountName: string | null; role: Role }) {
   const account = (href: string, icon: IconName, label: string) => (
     <Link href={href} className="ti-hact"><Icon name={icon} size={22} /><span>{label}</span></Link>
   )
+  if (role === "operator" || role === "admin") {
+    return (
+      <header className="ti-hd">
+        <a href="#content" className="ti-skip">Skip to content</a>
+        <div className="ti-wrap" style={{ display: "flex", alignItems: "center", gap: 16, minHeight: 68, flexWrap: "wrap" }}>
+          <Link href={STAFF_LINKS[role][0]![0]} className="ti-logo"><i />TracoIt</Link>
+          <span className="ti-tag ti-tag--info">{role === "admin" ? "Admin" : "Operator"}</span>
+          <nav aria-label="Workspace" style={{ marginLeft: "auto", display: "flex", gap: 4 }}>
+            {STAFF_LINKS[role].map(([href, label, icon]) => (
+              <Link key={href} href={href} className="ti-hact"><Icon name={icon} size={22} /><span>{label}</span></Link>
+            ))}
+          </nav>
+        </div>
+      </header>
+    )
+  }
   return (
     <header className="ti-hd">
       <a href="#content" className="ti-skip">Skip to content</a>
@@ -62,7 +85,9 @@ export function Header({ accountName }: { accountName: string | null }) {
   )
 }
 
-export function BottomNav() {
+export function BottomNav({ role }: { role: Role }) {
+  // Operators and admins use the header, which fits on a phone.
+  if (role === "operator" || role === "admin") return null
   const items: [string, string, IconName][] = [
     ["/", "Home", "home"], ["/trips", "Search", "search"], ["/saved", "Saved", "heart"], ["/bookings", "My trips", "ticket"], ["/account", "Account", "user"],
   ]
@@ -75,13 +100,22 @@ export function BottomNav() {
   )
 }
 
-export function Footer() {
+export function Footer({ role }: { role: Role }) {
   const column = (title: string, links: [string, string][]) => (
     <div>
       <h2 style={{ fontSize: 15, marginBottom: 10, color: "var(--on-night)" }}>{title}</h2>
-      {links.map(([label, href]) => <Link key={label} href={href}>{label}</Link>)}
+      {links.map(([label, href]) => <Link key={label} href={href} prefetch={false}>{label}</Link>)}
     </div>
   )
+  if (role === "operator" || role === "admin") {
+    return (
+      <footer className="ti-foot">
+        <div className="ti-wrap" style={{ display: "flex", flexWrap: "wrap", gap: 20 }}>
+          <Link prefetch={false} href="/terms">Terms</Link><Link prefetch={false} href="/privacy">Privacy</Link><Link prefetch={false} href="/terms/partners">Partner terms</Link><Link prefetch={false} href="/contact">Contact us</Link>
+        </div>
+      </footer>
+    )
+  }
   return (
     <footer className="ti-foot">
       <div className="ti-wrap">

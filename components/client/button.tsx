@@ -13,5 +13,5 @@ export function useReady() {
 /** A button that does nothing without scripts stays disabled until they have loaded. */
 export function Button({ disabled, ...props }: ComponentProps<typeof BaseButton>) {
   const ready = useReady()
-  return <BaseButton {...props} disabled={disabled || !ready} />
+  return <BaseButton {...props} disabled={disabled || !ready} data-waiting={!ready && !disabled ? "" : undefined} />
 }

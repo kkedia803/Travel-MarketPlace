@@ -20,8 +20,10 @@ export async function proxy(request: NextRequest) {
     },
   })
 
-  // Refreshes an expired session. Access checks happen in the service layer, not here.
-  await supabase.auth.getUser()
+  // Refreshes an expired session and nothing else. getSession only goes to the network when the
+  // token has expired; every link on a page is pre-loaded through here, so it must stay cheap.
+  // Access checks happen where data is read, where the database verifies the token.
+  await supabase.auth.getSession()
   return response
 }
 

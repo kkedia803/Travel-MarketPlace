@@ -7,10 +7,12 @@ import { ButtonLink, EmptyState } from "@/components/ui"
 import { myWishlist } from "@/lib/services/traveller"
 import { currentAccount } from "@/lib/session"
 import { createClient } from "@/lib/supabase/server"
+import { keepStaffOnDashboard } from "@/lib/view/guard"
 
 export const metadata: Metadata = { title: "Saved trips", robots: { index: false } }
 
 export default async function SavedPage() {
+  await keepStaffOnDashboard()
   if (!(await currentAccount())) redirect("/sign-in?next=/saved")
   const saved = await myWishlist(await createClient())
   return (

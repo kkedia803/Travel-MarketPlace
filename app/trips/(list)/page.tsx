@@ -11,6 +11,7 @@ import { currentAccount } from "@/lib/session"
 import { createClient } from "@/lib/supabase/server"
 import { CATEGORIES, searchSchema } from "@/lib/validation"
 import { monthOptions, monthRange, toCard } from "@/lib/view/cards"
+import { keepStaffOnDashboard } from "@/lib/view/guard"
 
 export const metadata: Metadata = { title: "Find trips" }
 
@@ -18,11 +19,12 @@ type Params = Record<string, string | string[] | undefined>
 const label = (value: string) => value[0]!.toUpperCase() + value.slice(1)
 
 export default async function TripsPage({ searchParams }: { searchParams: Promise<Params> }) {
+  await keepStaffOnDashboard()
   const raw = Object.fromEntries(
     Object.entries(await searchParams).flatMap(([k, v]) => (typeof v === "string" && v ? [[k, v]] : [])),
   ) as Record<string, string>
   const db = await createClient()
-  const places = await getPlaces(db)
+  const [places, account] = await Promise.all([getPlaces(db), currentAccount()])
 
   // The header search box sends a place name; turn it into a destination.
   const typed = raw.q?.trim().toLowerCase()
@@ -31,12 +33,11 @@ export default async function TripsPage({ searchParams }: { searchParams: Promis
   const parsed = searchSchema.safeParse(query)
   const filters = parsed.success ? parsed.data : searchSchema.parse({})
   const unknownPlace = Boolean(typed && !matched)
-  const result = unknownPlace ? { trips: [], total: 0, page: 1, pageSize: 24 } : await searchTrips(db, filters)
-
-  const account = await currentAccount()
-  const saved = account
-    ? new Set(((await db.from("wishlists").select("trip_id")).data ?? []).map((w) => w.trip_id))
-    : new Set<string>()
+  const [result, wishlist] = await Promise.all([
+    unknownPlace ? { trips: [], total: 0, page: 1, pageSize: 24 } : searchTrips(db, filters),
+    account ? db.from("wishlists").select("trip_id") : null,
+  ])
+  const saved = new Set((wishlist?.data ?? []).map((w) => w.trip_id))
 
   const link = (changes: Record<string, string | undefined>) => {
     const next = new URLSearchParams(raw)
