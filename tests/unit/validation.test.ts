@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { signParameters } from "@/lib/uploads"
-import { bookingSchema, isAllowedImageUrl, slugify } from "@/lib/validation"
+import { bookingSchema, isAllowedImageUrl, profileSchema, slugify } from "@/lib/validation"
 
 describe("validation", () => {
   it("only accepts our own photo addresses", () => {
@@ -27,5 +27,10 @@ describe("validation", () => {
   it("signs upload parameters in sorted order", () => {
     // SHA-1 of "a=1&b=2secret"
     expect(signParameters({ b: 2, a: 1 }, "secret")).toBe(signParameters({ a: 1, b: 2 }, "secret"))
+  })
+
+  it("accepts a phone number typed with dashes or brackets", () => {
+    expect(profileSchema.parse({ phone: "+91-98765-43210" }).phone).toBe("+919876543210")
+    expect(profileSchema.safeParse({ phone: "call me" }).success).toBe(false)
   })
 })

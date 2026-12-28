@@ -10,7 +10,10 @@ export const INCLUSIONS = [
 export const TERMS_VERSION = "2026-09"
 
 const text = (min: number, max: number) => z.string().trim().min(min).max(max)
-const phone = z.string().trim().regex(/^\+?[0-9 ]{8,16}$/, "Enter a valid phone number")
+const phone = z
+  .string()
+  .transform((value) => value.replace(/[()\-.]/g, "").trim())
+  .pipe(z.string().regex(/^\+?[0-9 ]{8,16}$/, "Enter a valid phone number"))
 const slugLike = z.string().regex(/^[a-z0-9-]{1,80}$/)
 const plainDate = z.string().refine(isPlainDate, "Use a real date as YYYY-MM-DD")
 export const uuid = z.uuid()

@@ -1,0 +1,884 @@
+[
+ {
+  "slug": "sample-manali-solang",
+  "dest": "manali",
+  "title": "Manali and Solang Valley with Atal Tunnel",
+  "category": "mountains",
+  "effort": "easy",
+  "days": 5,
+  "nights": 4,
+  "group": 18,
+  "city": "delhi",
+  "pickup": "Kashmere Gate ISBT area, Delhi",
+  "price": 7499,
+  "dates": [
+   "2027-01-15",
+   "2027-01-29",
+   "2027-02-12"
+  ],
+  "capacity": 18,
+  "description": "Sample listing for testing, not open for real bookings. A snow-season group trip to Manali with Old Manali, Solang Valley and a drive through the Atal Tunnel to Sissu, travelling overnight each way from Delhi.",
+  "plan": [
+   {
+    "title": "Leave Delhi overnight",
+    "description": "Board the evening AC bus. Dinner stop on the highway; sleep on the way up."
+   },
+   {
+    "title": "Manali and Old Manali",
+    "description": "Check in and freshen up. Visit Hadimba Devi Temple in the cedar forest, then walk the cafes of Old Manali and Mall Road."
+   },
+   {
+    "title": "Solang Valley and Atal Tunnel",
+    "description": "Drive to Solang Valley for snow and optional adventure activities, then through the Atal Tunnel to Sissu, road conditions permitting."
+   },
+   {
+    "title": "Naggar, then the night bus",
+    "description": "Visit Naggar Castle and the Beas riverside before boarding the evening bus to Delhi."
+   },
+   {
+    "title": "Arrive in Delhi",
+    "description": "Reach Delhi in the morning."
+   }
+  ],
+  "inclusions": [
+   {
+    "kind": "stay",
+    "included": true,
+    "detail": "2 nights in a Manali hotel, triple sharing"
+   },
+   {
+    "kind": "meals",
+    "included": true,
+    "detail": "2 breakfasts and 2 dinners"
+   },
+   {
+    "kind": "transport",
+    "included": true,
+    "detail": "AC bus both ways and local transfers"
+   },
+   {
+    "kind": "captain",
+    "included": true,
+    "detail": "Trip captain from Delhi"
+   },
+   {
+    "kind": "tickets",
+    "included": false,
+    "detail": "Entry fees and Solang activities"
+   }
+  ],
+  "rooms": [
+   {
+    "name": "Double sharing",
+    "extra": 1200
+   }
+  ]
+ },
+ {
+  "slug": "sample-kasol-parvati",
+  "dest": "kasol",
+  "title": "Kasol and Tosh in the Parvati Valley",
+  "category": "backpacking",
+  "effort": "moderate",
+  "days": 4,
+  "nights": 3,
+  "group": 16,
+  "city": "delhi",
+  "pickup": "Majnu ka Tilla, Delhi",
+  "price": 6499,
+  "dates": [
+   "2027-01-22",
+   "2027-03-05",
+   "2027-04-09"
+  ],
+  "capacity": 16,
+  "description": "Sample listing for testing, not open for real bookings. A backpacking weekend along the Parvati river: Kasol, the Chalal forest walk, Manikaran and the hill village of Tosh.",
+  "plan": [
+   {
+    "title": "Leave Delhi overnight",
+    "description": "Evening bus towards Bhuntar."
+   },
+   {
+    "title": "Kasol and the Chalal walk",
+    "description": "Transfer to Kasol, check in, and walk the riverside forest trail to Chalal village. Evening free in the cafes."
+   },
+   {
+    "title": "Manikaran and Tosh",
+    "description": "Visit the Manikaran gurudwara and hot springs, then drive and walk up to Tosh for valley views. Night bus back after sunset."
+   },
+   {
+    "title": "Arrive in Delhi",
+    "description": "Reach Delhi in the morning."
+   }
+  ],
+  "inclusions": [
+   {
+    "kind": "stay",
+    "included": true,
+    "detail": "1 night in a Kasol camp or guesthouse, triple sharing"
+   },
+   {
+    "kind": "meals",
+    "included": true,
+    "detail": "1 breakfast and 1 dinner"
+   },
+   {
+    "kind": "transport",
+    "included": true,
+    "detail": "Bus both ways and local transfers"
+   },
+   {
+    "kind": "captain",
+    "included": true,
+    "detail": "Trip captain"
+   },
+   {
+    "kind": "tickets",
+    "included": false,
+    "detail": "Lunches and personal expenses"
+   }
+  ],
+  "rooms": []
+ },
+ {
+  "slug": "sample-mcleodganj-triund",
+  "dest": "mcleodganj",
+  "title": "McLeod Ganj and the Triund Trek",
+  "category": "treks",
+  "effort": "moderate",
+  "days": 4,
+  "nights": 3,
+  "group": 15,
+  "city": "delhi",
+  "pickup": "Kashmere Gate, Delhi",
+  "price": 5499,
+  "dates": [
+   "2027-01-08",
+   "2027-03-12",
+   "2027-03-26"
+  ],
+  "capacity": 15,
+  "description": "Sample listing for testing, not open for real bookings. A weekend trek from McLeod Ganj to the Triund ridge (about 2,850 m) with a night in tents under the Dhauladhar range.",
+  "plan": [
+   {
+    "title": "Leave Delhi overnight",
+    "description": "Evening bus to McLeod Ganj."
+   },
+   {
+    "title": "Trek to Triund",
+    "description": "Breakfast in McLeod Ganj, then the roughly 9 km climb through oak and rhododendron forest, 5 to 6 hours. Bonfire and dinner at camp."
+   },
+   {
+    "title": "Descend and explore",
+    "description": "Sunrise on the ridge, walk down via Dharamkot, visit the Tsuglagkhang complex and Bhagsu, then board the night bus."
+   },
+   {
+    "title": "Arrive in Delhi",
+    "description": "Reach Delhi in the morning."
+   }
+  ],
+  "inclusions": [
+   {
+    "kind": "camping",
+    "included": true,
+    "detail": "1 night in tents at Triund, twin or triple sharing"
+   },
+   {
+    "kind": "meals",
+    "included": true,
+    "detail": "1 dinner and 2 breakfasts"
+   },
+   {
+    "kind": "transport",
+    "included": true,
+    "detail": "Bus both ways"
+   },
+   {
+    "kind": "trek_lead",
+    "included": true,
+    "detail": "Local trek lead"
+   },
+   {
+    "kind": "first_aid",
+    "included": true,
+    "detail": "First-aid kit"
+   },
+   {
+    "kind": "tickets",
+    "included": false,
+    "detail": "Forest entry fee, paid at the trail head"
+   },
+   {
+    "kind": "luggage",
+    "included": false,
+    "detail": "Porter or mule for bags"
+   }
+  ],
+  "rooms": []
+ },
+ {
+  "slug": "sample-rishikesh-rafting",
+  "dest": "rishikesh",
+  "title": "Rishikesh Rafting and Riverside Camping",
+  "category": "weekend",
+  "effort": "moderate",
+  "days": 2,
+  "nights": 1,
+  "group": 20,
+  "city": "delhi",
+  "pickup": "Akshardham Metro Station, Delhi",
+  "price": 3999,
+  "dates": [
+   "2027-02-06",
+   "2027-03-06",
+   "2027-04-03"
+  ],
+  "capacity": 20,
+  "description": "Sample listing for testing, not open for real bookings. One night in camps above the Ganga with 16 km of rafting from Shivpuri, the suspension bridges and the evening aarti.",
+  "plan": [
+   {
+    "title": "Delhi to Rishikesh",
+    "description": "Early start and about 6 hours on the road. Check in at camp, walk across Lakshman Jhula and Ram Jhula, and attend the Ganga aarti."
+   },
+   {
+    "title": "Rafting and back",
+    "description": "Breakfast, then 16 km of rafting from Shivpuri with a certified guide, subject to river conditions. Drive back to Delhi."
+   }
+  ],
+  "inclusions": [
+   {
+    "kind": "camping",
+    "included": true,
+    "detail": "1 night in a riverside camp, triple or quad sharing"
+   },
+   {
+    "kind": "meals",
+    "included": true,
+    "detail": "Dinner and breakfast"
+   },
+   {
+    "kind": "transport",
+    "included": true,
+    "detail": "Tempo Traveller both ways"
+   },
+   {
+    "kind": "first_aid",
+    "included": true,
+    "detail": "Life jackets, helmets and first aid"
+   },
+   {
+    "kind": "tickets",
+    "included": false,
+    "detail": "Bungee and other activities"
+   }
+  ],
+  "rooms": [
+   {
+    "name": "Twin tent",
+    "extra": 500
+   }
+  ]
+ },
+ {
+  "slug": "sample-ladakh-nubra-pangong",
+  "dest": "ladakh",
+  "title": "Ladakh: Nubra Valley and Pangong Lake",
+  "category": "mountains",
+  "effort": "hard",
+  "days": 7,
+  "nights": 6,
+  "group": 14,
+  "city": "leh",
+  "pickup": "Leh airport",
+  "price": 24999,
+  "dates": [
+   "2027-06-12",
+   "2027-07-10",
+   "2027-08-14"
+  ],
+  "capacity": 14,
+  "description": "Sample listing for testing, not open for real bookings. Seven days from Leh with a full day to acclimatise, over Khardung La to Nubra's sand dunes, on to Pangong Lake and back over Chang La. High altitude: check with a doctor first.",
+  "plan": [
+   {
+    "title": "Arrive in Leh",
+    "description": "Airport pickup and complete rest to adjust to 3,500 m."
+   },
+   {
+    "title": "Leh and Sham Valley",
+    "description": "Easy sightseeing: Hall of Fame, Magnetic Hill, the Indus and Zanskar confluence, Shanti Stupa at sunset."
+   },
+   {
+    "title": "Over Khardung La to Nubra",
+    "description": "Cross Khardung La, visit Diskit Monastery and see the Hunder sand dunes."
+   },
+   {
+    "title": "Turtuk and back to Nubra",
+    "description": "Day trip to the Balti village of Turtuk near the border."
+   },
+   {
+    "title": "Nubra to Pangong",
+    "description": "Drive along the Shyok river to Pangong Tso and stay near the lake."
+   },
+   {
+    "title": "Pangong to Leh",
+    "description": "Sunrise at the lake, return over Chang La with a stop at Thiksey Monastery."
+   },
+   {
+    "title": "Departure",
+    "description": "Transfer to Leh airport."
+   }
+  ],
+  "inclusions": [
+   {
+    "kind": "stay",
+    "included": true,
+    "detail": "6 nights in hotels and camps, twin sharing"
+   },
+   {
+    "kind": "meals",
+    "included": true,
+    "detail": "6 breakfasts and 6 dinners"
+   },
+   {
+    "kind": "transport",
+    "included": true,
+    "detail": "Tempo Traveller from Leh"
+   },
+   {
+    "kind": "tickets",
+    "included": true,
+    "detail": "Inner line permits"
+   },
+   {
+    "kind": "captain",
+    "included": true,
+    "detail": "Trip captain"
+   },
+   {
+    "kind": "first_aid",
+    "included": true,
+    "detail": "Oxygen cylinder in the vehicle"
+   },
+   {
+    "kind": "luggage",
+    "included": false,
+    "detail": "Flights to and from Leh"
+   }
+  ],
+  "rooms": [
+   {
+    "name": "Single room",
+    "extra": 9000
+   }
+  ]
+ },
+ {
+  "slug": "sample-spiti-circuit",
+  "dest": "spiti",
+  "title": "Spiti Valley Summer Circuit from Manali",
+  "category": "mountains",
+  "effort": "hard",
+  "days": 7,
+  "nights": 6,
+  "group": 12,
+  "city": "manali",
+  "pickup": "Manali Mall Road",
+  "price": 18500,
+  "dates": [
+   "2027-06-19",
+   "2027-07-03",
+   "2027-09-11"
+  ],
+  "capacity": 12,
+  "description": "Sample listing for testing, not open for real bookings. A summer road trip over Kunzum La to Kaza, the monasteries and high villages of Spiti, and a night near Chandratal lake. Roads depend on weather.",
+  "plan": [
+   {
+    "title": "Manali to Kaza",
+    "description": "Through the Atal Tunnel and over Kunzum La to Kaza."
+   },
+   {
+    "title": "Key, Kibber and Chicham",
+    "description": "Key Monastery, Kibber village and the Chicham bridge."
+   },
+   {
+    "title": "Langza, Hikkim and Komic",
+    "description": "The Buddha statue at Langza, the high post office at Hikkim and Komic village."
+   },
+   {
+    "title": "Dhankar and Pin Valley",
+    "description": "Dhankar Monastery and a drive into Pin Valley."
+   },
+   {
+    "title": "Kaza to Chandratal",
+    "description": "Drive back over Kunzum La and camp near the lake."
+   },
+   {
+    "title": "Chandratal to Manali",
+    "description": "Morning walk at the lake, then the drive to Manali."
+   },
+   {
+    "title": "Trip ends in Manali",
+    "description": "Check out after breakfast."
+   }
+  ],
+  "inclusions": [
+   {
+    "kind": "stay",
+    "included": true,
+    "detail": "Hotels, homestays and 1 camp night, triple sharing"
+   },
+   {
+    "kind": "meals",
+    "included": true,
+    "detail": "6 breakfasts and 6 dinners"
+   },
+   {
+    "kind": "transport",
+    "included": true,
+    "detail": "Tempo Traveller from Manali"
+   },
+   {
+    "kind": "captain",
+    "included": true,
+    "detail": "Trip captain"
+   },
+   {
+    "kind": "first_aid",
+    "included": true,
+    "detail": "Oxygen cylinder and first aid"
+   },
+   {
+    "kind": "tickets",
+    "included": false,
+    "detail": "Monastery donations and entry fees"
+   }
+  ],
+  "rooms": [
+   {
+    "name": "Double sharing",
+    "extra": 2500
+   }
+  ]
+ },
+ {
+  "slug": "sample-kashmir-valley",
+  "dest": "kashmir",
+  "title": "Kashmir: Srinagar, Gulmarg, Pahalgam and Sonmarg",
+  "category": "mountains",
+  "effort": "easy",
+  "days": 6,
+  "nights": 5,
+  "group": 16,
+  "city": "srinagar",
+  "pickup": "Srinagar airport",
+  "price": 22000,
+  "dates": [
+   "2027-01-17",
+   "2027-04-04",
+   "2027-05-16"
+  ],
+  "capacity": 16,
+  "description": "Sample listing for testing, not open for real bookings. Six days in the Kashmir valley with a shikara ride on Dal Lake, day trips to Gulmarg and Sonmarg and a night in Pahalgam.",
+  "plan": [
+   {
+    "title": "Arrive in Srinagar",
+    "description": "Airport pickup, check in, and an evening shikara ride on Dal Lake."
+   },
+   {
+    "title": "Srinagar gardens and old city",
+    "description": "Nishat Bagh, Shalimar Bagh and the old city."
+   },
+   {
+    "title": "Gulmarg",
+    "description": "Day trip to Gulmarg. The gondola ride is optional and booked separately."
+   },
+   {
+    "title": "Pahalgam",
+    "description": "Drive through saffron fields to Pahalgam beside the Lidder river; overnight there."
+   },
+   {
+    "title": "Sonmarg",
+    "description": "Return towards Srinagar and visit Sonmarg, weather permitting."
+   },
+   {
+    "title": "Departure",
+    "description": "Transfer to Srinagar airport."
+   }
+  ],
+  "inclusions": [
+   {
+    "kind": "stay",
+    "included": true,
+    "detail": "5 nights: hotels and 1 houseboat, twin sharing"
+   },
+   {
+    "kind": "meals",
+    "included": true,
+    "detail": "5 breakfasts and 5 dinners"
+   },
+   {
+    "kind": "transport",
+    "included": true,
+    "detail": "Private vehicle for the group"
+   },
+   {
+    "kind": "captain",
+    "included": true,
+    "detail": "Trip captain"
+   },
+   {
+    "kind": "tickets",
+    "included": false,
+    "detail": "Gondola, pony rides and local union taxis"
+   },
+   {
+    "kind": "luggage",
+    "included": false,
+    "detail": "Flights"
+   }
+  ],
+  "rooms": []
+ },
+ {
+  "slug": "sample-jaisalmer-dunes",
+  "dest": "jaisalmer",
+  "title": "Jaisalmer Fort and Sam Sand Dunes",
+  "category": "desert",
+  "effort": "easy",
+  "days": 4,
+  "nights": 3,
+  "group": 18,
+  "city": "jaipur",
+  "pickup": "Sindhi Camp, Jaipur",
+  "price": 9999,
+  "dates": [
+   "2027-01-15",
+   "2027-02-05",
+   "2027-02-26"
+  ],
+  "capacity": 18,
+  "description": "Sample listing for testing, not open for real bookings. The living fort and carved havelis of Jaisalmer, then a camel ride and a night in a desert camp near the Sam dunes.",
+  "plan": [
+   {
+    "title": "Leave Jaipur overnight",
+    "description": "Evening departure for Jaisalmer."
+   },
+   {
+    "title": "Fort, havelis and Gadisar",
+    "description": "Walk Jaisalmer Fort and its Jain temples, Patwon ki Haveli and Gadisar Lake."
+   },
+   {
+    "title": "Sam Sand Dunes",
+    "description": "Stop at Kuldhara village, ride camels on the dunes at sunset, then folk music and dinner at camp."
+   },
+   {
+    "title": "Return to Jaipur",
+    "description": "Sunrise in the desert, then the drive back."
+   }
+  ],
+  "inclusions": [
+   {
+    "kind": "stay",
+    "included": true,
+    "detail": "1 night in a Jaisalmer hotel, twin sharing"
+   },
+   {
+    "kind": "camping",
+    "included": true,
+    "detail": "1 night in a Swiss tent"
+   },
+   {
+    "kind": "meals",
+    "included": true,
+    "detail": "2 breakfasts and 2 dinners"
+   },
+   {
+    "kind": "transport",
+    "included": true,
+    "detail": "AC coach from Jaipur"
+   },
+   {
+    "kind": "captain",
+    "included": true,
+    "detail": "Trip captain"
+   },
+   {
+    "kind": "tickets",
+    "included": false,
+    "detail": "Monument entry and jeep safari"
+   }
+  ],
+  "rooms": []
+ },
+ {
+  "slug": "sample-udaipur-kumbhalgarh",
+  "dest": "udaipur",
+  "title": "Udaipur Lakes with Kumbhalgarh and Ranakpur",
+  "category": "heritage",
+  "effort": "easy",
+  "days": 3,
+  "nights": 2,
+  "group": 16,
+  "city": "ahmedabad",
+  "pickup": "Paldi, Ahmedabad",
+  "price": 9499,
+  "dates": [
+   "2027-01-22",
+   "2027-02-19",
+   "2027-03-12"
+  ],
+  "capacity": 16,
+  "description": "Sample listing for testing, not open for real bookings. A long weekend of palaces and lakes in Udaipur, finishing at the walls of Kumbhalgarh and the marble temple at Ranakpur.",
+  "plan": [
+   {
+    "title": "Ahmedabad to Udaipur",
+    "description": "Drive about 5 hours. Evening boat ride on Lake Pichola."
+   },
+   {
+    "title": "City Palace and old town",
+    "description": "City Palace, Jagdish Temple, Saheliyon ki Bari and sunset at Fateh Sagar."
+   },
+   {
+    "title": "Kumbhalgarh and Ranakpur",
+    "description": "Visit Kumbhalgarh Fort and the Ranakpur Jain Temple, then drive back to Ahmedabad."
+   }
+  ],
+  "inclusions": [
+   {
+    "kind": "stay",
+    "included": true,
+    "detail": "2 nights in a hotel, twin sharing"
+   },
+   {
+    "kind": "meals",
+    "included": true,
+    "detail": "2 breakfasts"
+   },
+   {
+    "kind": "transport",
+    "included": true,
+    "detail": "AC vehicle throughout"
+   },
+   {
+    "kind": "captain",
+    "included": true,
+    "detail": "Trip captain"
+   },
+   {
+    "kind": "tickets",
+    "included": false,
+    "detail": "Palace, fort and boat tickets"
+   }
+  ],
+  "rooms": []
+ },
+ {
+  "slug": "sample-vrindavan-braj",
+  "dest": "vrindavan",
+  "title": "Vrindavan, Govardhan and Barsana",
+  "category": "pilgrimage",
+  "effort": "easy",
+  "days": 2,
+  "nights": 1,
+  "group": 20,
+  "city": "delhi",
+  "pickup": "Botanical Garden Metro, Noida",
+  "price": 4499,
+  "dates": [
+   "2027-01-09",
+   "2027-02-06",
+   "2027-03-13"
+  ],
+  "capacity": 20,
+  "description": "Sample listing for testing, not open for real bookings. Two days in the Braj region: Banke Bihari and Prem Mandir in Vrindavan, Govardhan and the Radha Rani temple at Barsana. Temple timings change with the season.",
+  "plan": [
+   {
+    "title": "Delhi to Vrindavan",
+    "description": "Morning drive of about 3 hours. Banke Bihari and ISKCON darshan, then Prem Mandir for the evening lights."
+   },
+   {
+    "title": "Govardhan and Barsana",
+    "description": "Govardhan Hill and Radha Kund, then the Shri Radha Rani temple at Barsana before returning to Delhi."
+   }
+  ],
+  "inclusions": [
+   {
+    "kind": "stay",
+    "included": true,
+    "detail": "1 night in a Vrindavan hotel, triple sharing"
+   },
+   {
+    "kind": "meals",
+    "included": true,
+    "detail": "1 breakfast and 1 dinner, vegetarian"
+   },
+   {
+    "kind": "transport",
+    "included": true,
+    "detail": "AC Tempo Traveller from Delhi"
+   },
+   {
+    "kind": "captain",
+    "included": true,
+    "detail": "Trip captain"
+   },
+   {
+    "kind": "tickets",
+    "included": false,
+    "detail": "E-rickshaws and offerings"
+   }
+  ],
+  "rooms": [
+   {
+    "name": "Double sharing",
+    "extra": 600
+   }
+  ]
+ },
+ {
+  "slug": "sample-varanasi-sarnath",
+  "dest": "varanasi",
+  "title": "Varanasi Ghats and Sarnath",
+  "category": "pilgrimage",
+  "effort": "easy",
+  "days": 3,
+  "nights": 2,
+  "group": 15,
+  "city": "varanasi",
+  "pickup": "Varanasi Junction",
+  "price": 8999,
+  "dates": [
+   "2027-01-29",
+   "2027-02-26",
+   "2027-10-15"
+  ],
+  "capacity": 15,
+  "description": "Sample listing for testing, not open for real bookings. The evening aarti at Dashashwamedh, a dawn boat ride along the ghats, the old city lanes and a morning at Sarnath.",
+  "plan": [
+   {
+    "title": "Arrive and Ganga aarti",
+    "description": "Check in and watch the evening aarti at Dashashwamedh Ghat."
+   },
+   {
+    "title": "Dawn on the river",
+    "description": "Sunrise boat ride past the ghats, Kashi Vishwanath darshan and a walk through the old lanes."
+   },
+   {
+    "title": "Sarnath",
+    "description": "Dhamek Stupa and the archaeological museum, then drop at the station."
+   }
+  ],
+  "inclusions": [
+   {
+    "kind": "stay",
+    "included": true,
+    "detail": "2 nights in a hotel near the ghats, twin sharing"
+   },
+   {
+    "kind": "meals",
+    "included": true,
+    "detail": "2 breakfasts"
+   },
+   {
+    "kind": "transport",
+    "included": true,
+    "detail": "Local transfers and Sarnath trip"
+   },
+   {
+    "kind": "captain",
+    "included": true,
+    "detail": "Local guide"
+   },
+   {
+    "kind": "tickets",
+    "included": true,
+    "detail": "Dawn boat ride"
+   },
+   {
+    "kind": "luggage",
+    "included": false,
+    "detail": "Trains or flights to Varanasi"
+   }
+  ],
+  "rooms": []
+ },
+ {
+  "slug": "sample-meghalaya-roots",
+  "dest": "meghalaya",
+  "title": "Meghalaya: Root Bridges, Waterfalls and Dawki",
+  "category": "backpacking",
+  "effort": "moderate",
+  "days": 6,
+  "nights": 5,
+  "group": 14,
+  "city": "guwahati",
+  "pickup": "Guwahati airport",
+  "price": 17500,
+  "dates": [
+   "2027-03-07",
+   "2027-04-11",
+   "2027-10-10"
+  ],
+  "capacity": 14,
+  "description": "Sample listing for testing, not open for real bookings. From Guwahati through Shillong and Cherrapunji, the trek to the double-decker living root bridge, and the clear Umngot river at Dawki.",
+  "plan": [
+   {
+    "title": "Guwahati to Shillong",
+    "description": "Pickup, a stop at Umiam Lake and an evening at Police Bazar."
+   },
+   {
+    "title": "Shillong to Cherrapunji",
+    "description": "Elephant Falls on the way, then Nohkalikai Falls and Mawsmai Cave."
+   },
+   {
+    "title": "Double-decker root bridge",
+    "description": "A long day of steps down to Nongriat and back to the living root bridge."
+   },
+   {
+    "title": "Dawki and Mawlynnong",
+    "description": "Boat ride on the Umngot and a walk through Mawlynnong village."
+   },
+   {
+    "title": "Back to Shillong",
+    "description": "Laitlum canyon and a relaxed evening."
+   },
+   {
+    "title": "Departure",
+    "description": "Drop at Guwahati airport."
+   }
+  ],
+  "inclusions": [
+   {
+    "kind": "stay",
+    "included": true,
+    "detail": "5 nights in hotels and homestays, twin sharing"
+   },
+   {
+    "kind": "meals",
+    "included": true,
+    "detail": "5 breakfasts"
+   },
+   {
+    "kind": "transport",
+    "included": true,
+    "detail": "Private vehicle from Guwahati"
+   },
+   {
+    "kind": "captain",
+    "included": true,
+    "detail": "Trip captain"
+   },
+   {
+    "kind": "tickets",
+    "included": false,
+    "detail": "Entry fees, boat ride and trek guide"
+   },
+   {
+    "kind": "luggage",
+    "included": false,
+    "detail": "Flights"
+   }
+  ],
+  "rooms": []
+ }
+]

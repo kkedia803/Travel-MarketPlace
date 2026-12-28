@@ -126,7 +126,7 @@ export function Footer({ role }: { role: Role }) {
         </div>
         {column("Trips", [["Weekend trips", "/trips?category=weekend"], ["Treks", "/trips?category=treks"], ["Under ₹5,000", "/trips?maxPrice=5000"]])}
         {column("Company", [["About", "/about"], ["How booking works", "/about#booking"], ["Contact us", "/contact"]])}
-        {column("Policies", [["Terms", "/terms"], ["Privacy", "/privacy"], ["Cancellation", "/cancellation"]])}
+        {column("Policies", [["Terms", "/terms"], ["Privacy", "/privacy"], ["Cancellation", "/cancellation"], ["Photo credits", "/credits"]])}
         {column("Operators", [["List your trips", "/operator"], ["Partner terms", "/terms/partners"]])}
       </div>
     </footer>
